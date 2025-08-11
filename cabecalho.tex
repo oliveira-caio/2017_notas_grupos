@@ -1,0 +1,234 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PACOTES E VISUAL %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\usepackage[a4paper,total={6in, 10in}]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{cancel}
+\usepackage{cite}
+\usepackage{commath}
+\usepackage{graphicx}
+\usepackage{imakeidx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{multicol}
+\usepackage{pgfplots}
+\usepackage{physics}
+\usepackage{tikz-cd}
+\usepackage{verbatim}
+\usepackage{wrapfig}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\usepackage{ebgaramond}
+
+\usetikzlibrary{positioning}
+\usetikzlibrary{bayesnet}
+\usetikzlibrary{arrows}
+\makeindex
+\hypersetup{colorlinks=true, allcolors=red}      % deixa os hyperlinks e as citações em vermelho
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% ATALHOS, MACROS, COMANDOS ETC. %%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcommand{\nc}{\newcommand}
+\nc{\dmo}{\DeclareMathOperator}
+\nc{\nt}{\newtheorem}
+\nc{\rnc}{\renewcommand}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\nt{thm}{Theorem}[section]
+\nt{exer}[thm]{Exercise}
+\nt{defi}[thm]{Definition}
+\nt{exm}[thm]{Example}
+\nt{cor}[thm]{Corollary}
+\nt{obs}[thm]{Observation}
+\nt{prop}[thm]{Proposition}
+\nt{lemma}[thm]{Lemma}
+\nt{algo}[thm]{Algorithm}
+
+\nt{exemplo}[thm]{Exemplo}
+\nt{definicao}[thm]{Definição}
+\nt{lema}[thm]{Lema}
+\nt{proposicao}[thm]{Proposição}
+\nt{corolario}[thm]{Corolário}
+\nt{observacao}[thm]{Observação}
+\nt{teorema}[thm]{Teorema}
+\nt{conjectura}[thm]{Conjectura}
+
+
+\dmo{\alt}{Alt}
+\dmo{\Aut}{Aut}
+\dmo{\arr}{Ar}
+\dmo{\euc}{Euc}
+\dmo{\Ga}{Ga}
+\dmo{\gl}{GL}
+\dmo{\Gr}{Gr}
+\dmo{\hess}{Hess}
+\dmo{\hhom}{Hom}
+\dmo{\hor}{Hor}
+\dmo{\Id}{Id}
+\dmo{\im}{Im}
+\dmo{\Inn}{Inn}
+\dmo{\obj}{Ob}
+\dmo{\orb}{Orb}
+\dmo{\pt}{PT}
+\dmo{\re}{Re}
+\dmo{\riem}{Riem}
+\dmo{\sll}{SL}
+\dmo{\spec}{Spec}
+\dmo{\specm}{Specm}
+\dmo{\St}{St}
+\dmo{\stab}{Stab}
+\dmo{\syl}{Syl}
+\dmo{\sym}{Sym}
+\dmo{\aux}{aux}
+\dmo{\charr}{char}
+\dmo{\coker}{coker}
+\dmo{\covm}{cov}
+\dmo{\gradd}{grad}
+\dmo{\id}{id}
+\dmo{\lift}{lift}
+\dmo{\mmc}{mmc}
+\dmo{\Spann}{span}
+\dmo{\perm}{perm}
+\dmo{\Pl}{Pl}
+\dmo{\proj}{proj}
+\dmo{\sen}{sen}
+\dmo{\sign}{sign}
+\dmo{\supp}{supp}
+\dmo{\varm}{var}
+\dmo{\vecc}{vec}
+\dmo{\unvec}{unvec}
+\dmo{\hstack}{hstack}
+\dmo{\vstack}{vstack}
+\dmo{\tor}{tor}
+
+
+% \rnc{\span}{\Span}
+\rnc{\cp}{\bc\bp}
+\rnc{\grad}{\gradd}
+\rnc{\hom}{\hhom}
+\rnc{\sl}{\sll}
+\rnc{\l}{\ell}
+\rnc{\vec}{\vecc}
+\nc{\0}{\{0\}}
+\nc{\ceq}{\coloneqq}
+\nc{\eps}{\varepsilon}
+\nc{\eqc}{\eqqcolon}
+\nc{\hra}{\hookrightarrow}
+\nc{\lra}{\longrightarrow}
+\nc{\mb}{\mathbf}
+% \nc{\mbf}{\mathbf}
+\nc{\mc}{\mathcal}
+\nc{\mf}{\mathfrak}
+\nc{\ob}{\overbrace}
+\nc{\ol}{\overline}
+\nc{\ola}{\overleftarrow}
+\nc{\ora}{\overrightarrow}
+\nc{\os}{\overset}
+\nc{\rp}{\br\bp}
+\nc{\ssm}{\smallsetminus}
+\nc{\tbf}{\textbf}
+\nc{\tit}{\textit}
+\nc{\ttc}{\textcolor}
+\nc{\ttt}{\texttt}
+\nc{\ub}{\underbrace}
+\nc{\ul}{\underline}
+\nc{\us}{\underset}
+\nc{\what}{\widehat}
+\nc{\wtil}{\widetilde}
+\nc{\x}{\times}
+\nc{\intl}{\int\limits}
+\nc{\wten}{\what{\otimes}}
+\nc{\NA}{N_{\alpha}}
+\nc{\NB}{N_{\beta}}
+\nc{\NC}{N_{\gamma}}
+
+\nc{\oll}[1]{\ol{\ol{#1}}}
+\nc{\e}[2]{\exp_{#1} (#2)}
+\nc{\inn}[2]{\left\langle #1,#2 \right\rangle}
+\nc{\nab}[2]{\nabla_{#1} #2}
+\nc{\pars}[1]{\left( #1 \right)}
+\nc{\ten}[2]{#1 \what{\otimes} \ldots \what{\otimes} #2}
+\nc{\tenw}[2]{#1 \otimes \ldots \otimes #2}
+\nc{\wed}[2]{#1 \wedge \ldots \wedge #2}
+\nc{\Span}[1]{\Spann\qty{#1}}
+\nc{\gr}[2]{\text{Gr}(#1, #2)}
+\nc{\st}[2]{\text{St}(#1, #2)}
+\nc{\mat}[2]{\text{Mat}(#1 \x #2)}
+\nc{\transpose}[1]{#1^{\top}}
+\rnc{\var}[1]{\varm\left(#1\right)}
+\nc{\mdc}[2]{\mathrm{mdc}(#1, #2)}
+
+\makeatletter
+\nc{\cov}[1]{%
+  \@ifnextchar\bgroup%
+    {\cov@twoargs{#1}}%
+    {\cov@onearg{#1}}%
+}
+\nc{\cov@onearg}[1]{\covm\left(#1\right)}
+\nc{\cov@twoargs}[2]{\covm\left(#1, #2\right)}
+\makeatother
+
+
+\nc{\bc}{\mb{C}}
+\nc{\bbf}{\mb{F}}
+\nc{\bk}{\mb{K}}
+\nc{\bn}{\mb{N}}
+\nc{\bo}{\mb{O}}
+\nc{\bp}{\mb{P}}
+\nc{\bq}{\mb{Q}}
+\nc{\br}{\mb{R}}
+\nc{\bs}{\mb{S}}
+\nc{\bz}{\mb{Z}}
+
+\nc{\ie}{i.e.}
+\nc{\tiff}{if, and only if, }
+\nc{\eg}{e.g.}
+\nc{\gen}{\expval}
+
+\newtcblisting{algbox}[2]{
+  title=#1,
+  label={#2},
+  colback=white,
+  colframe=black!100,
+  left=6mm,
+  size=fbox,
+  listing only,
+  listing options={language=Python,
+    basicstyle=\scriptsize,
+    mathescape=true,
+    numbers=left,
+    showstringspaces=false,
+    keywordstyle=\bfseries,
+    morekeywords={solve, precompute},
+    numberstyle=\tiny\color{red!75!black}
+  }
+}
+
+\makeatletter
+\newcommand{\permut}[1]{%
+  \@ifnextchar\bgroup{\permut@two{#1}}{\permut@one{#1}}%
+}
+\newcommand{\permut@one}[1]{%
+  \begin{pmatrix}
+    #1
+  \end{pmatrix}
+}
+\newcommand{\permut@two}[2]{%
+  \begin{psmallmatrix}
+    #1 \\
+    #2
+  \end{psmallmatrix}
+}
+\makeatother

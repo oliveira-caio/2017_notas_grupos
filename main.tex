@@ -1,0 +1,1421 @@
+\documentclass[oneside]{book}
+
+\include{cabecalho.tex}
+
+\makeindex
+
+\begin{document}
+
+\title{Notas de Aula de Teoria de Grupos}
+\author{}
+\date{2017}
+\maketitle
+
+\begin{definicao}
+  \index{grupo}
+  Um \emph{grupo} é um par $(G,\cdot)$ formado por um conjunto $G$ e uma função $\cdot:G \x G \to G$, chamada de \emph{operação do grupo}, que satisfazem os seguintes axiomas:
+  \begin{enumerate}
+
+    \item existe $e \in G$ tal que $e \cdot g = g \cdot e = g$ para todo $g \in G$;
+
+    \item $(g_1 \cdot g_2) \cdot g_3 = g_1 \cdot (g_2 \cdot g_3)$ para quaisquer $g_1, g_2, g_3 \in G$;
+
+    \item para todo $g \in G$ existe $g^{-1} \in G$ tal que $g \cdot g^{-1} = g^{-1} \cdot g = e$.
+
+  \end{enumerate}
+  Chamamos tais axiomas de \emph{existência do elemento neutro}, \emph{associatividade} e \emph{existência do inverso}, respectivamente.
+\end{definicao}
+
+\begin{observacao}
+  Quando a operação não for muito importante, denotaremos o grupo apenas pelo conjunto $G$.
+\end{observacao}
+
+\begin{observacao}
+  $g \cdot h$ na verdade é uma simplificação da notação usual $\cdot(g, h)$.
+\end{observacao}
+
+\begin{definicao}
+  \index{grupo!comutativo}
+  Se $G$ for um grupo que satisfaz $g \cdot h = h \cdot g$ para quaisquer $g, h \in G$, dizemos que o grupo é \emph{abeliano} ou \emph{comutativo}.
+\end{definicao}
+
+\begin{observacao}
+  Quando o grupo for abeliano, normalmente denotaremos a operação do grupo por $+$ e o elemento neutro por $0$.
+\end{observacao}
+
+\begin{observacao}
+  Muitas vezes escreveremos $gh$ ao invés de $g \cdot h$ e usaremos as seguintes simplificações:
+  \begin{itemize}
+    \item $g^k \ceq g \cdot \overset{k}{\ldots} \cdot g$;
+    \item $g^{-k} \ceq g^{-1} \cdot \overset{k}{\ldots} \cdot g^{-1}$;
+    \item $g^0 \ceq e$.
+  \end{itemize}
+\end{observacao}
+
+\begin{exemplo}
+  \index{grupo!trivial}
+  O conjunto $\{e\}$ munido da operação $\cdot$ definida por $e \cdot e \ceq e$ é um grupo abeliano.
+  Chamamos tal grupo de \emph{grupo trivial}.
+\end{exemplo}
+
+\begin{exemplo}
+  O conjunto $\bz$ munido da operação de soma $+$ é um grupo abeliano.
+\end{exemplo}
+
+\begin{exemplo}
+  Se $(G, \cdot)$ for um grupo, então o conjunto $G^n \ceq G \x \os{n}{\ldots} \x G$ munido da operação
+  \begin{equation}
+    (g_1, \ldots, g_n) \cdot (h_1, \ldots, h_n) \ceq (g_1 \cdot h_1, \ldots, g_n \cdot h_n)
+  \end{equation}
+  também é um grupo.
+\end{exemplo}
+
+\begin{exemplo}
+  \index{grupo!simétrico}
+  \index{grupo!de permutações}
+  \index{permutação}
+  O conjunto
+  \begin{equation}
+    S_X \ceq \{f:X \to X : \text{$f$ é bijetora}\}
+  \end{equation}
+  munido da operação de composição, que denotaremos por $\circ$, é um grupo.
+  Chamamos tal grupo de \emph{grupo de permutações} e um elemento de $S_n$ é chamado de \emph{permutação}.
+\end{exemplo}
+
+\begin{observacao}
+  $S_X$ não é abeliano se $\abs{X} \geq 3$.
+\end{observacao}
+
+\begin{observacao}
+  Se $\abs{X} = n \in \bn$, denotaremos $S_X$ por $S_n$.
+\end{observacao}
+
+\begin{exemplo}
+  \index{grupo!linear geral}
+  O conjunto
+  \begin{equation}
+    \gl_n(\br) \ceq \{T:\br^n \to \br^n : \text{$T$ é um isomorfismo linear}\}
+  \end{equation}
+  munido da operação de composição é um grupo.
+  Chamamos tal grupo de \emph{grupo linear geral}.
+\end{exemplo}
+
+\begin{observacao}
+  $\gl_n(\br)$ não é abeliano se $n > 1$.
+\end{observacao}
+
+\begin{proposicao}
+  As seguintes propriedades são válidas para qualquer grupo $G$:
+  \begin{enumerate}
+    \item o elemento neutro é único;
+    \item vale o cancelamento à direita e à esquerda;
+    \item o inverso é único.
+  \end{enumerate}
+\end{proposicao}
+
+\begin{proof}[Demonstração de 1]
+  Suponha que $e_1$ e $e_2$ são elementos neutros do grupo.
+  Então note que $e_1 = e_1e_2$, pois $e_1$ é elemento neutro, e que $e_1e_2 = e_2$, pois $e_2$ é elemento neutro.
+  Logo, $e_1 = e_2$.
+\end{proof}
+
+\begin{proof}[Demonstração de 2]
+  Queremos demonstrar que, se tivermos $g_1, g_2, g_3 \in G$ satisfazendo $g_1g_2 = g_1g_3$, então $g_2 = g_3$.
+  Primeiramente observe que, se multiplicarmos $g_1g_2 = g_1g_3$ por $g_1^{-1}$ à esquerda, obtemos $g_1^{-1}(g_1g_2) = g_1^{-1}(g_1g_3)$ e, pela associatividade, isso é o mesmo que $(g_1^{-1}g_1)g_2 = (g_1^{-1}g_1)g_3$.
+  Usando agora a definição de inverso, temos que essa última igualdade é o mesmo que $eg_2 = eg_3$.
+  Assim, usando a definição de elemento neutro, obtemos o desejado: $g_2 = g_3$.
+  A demonstração do cancelamento à direita é análoga.
+\end{proof}
+
+\begin{proof}[Demonstração de 3]
+  Seja $g \in G$ e suponha que $g_1$ e $g_2$ são inversos de $g$.
+  Então, por definição, $e = gg_1$ e $e = gg_2$.
+  Mas note que isso implica que $gg_1 = gg_2$.
+  Logo, usando o cancelamento à esquerda, obtemos o resultado.
+\end{proof}
+
+\begin{definicao}
+  \index{subgrupo}
+  Dado um subconjunto não-vazio $H \subset G$, dizemos que $H$ é \emph{subgrupo de $G$} (denotado por $H \leqslant G$) se $H$ satisfizer as seguintes propriedades:
+  \begin{enumerate}
+    \item $h_1 \cdot h_2 \in H$ para quaisquer $h_1, h_2 \in H$;
+    \item $h^{-1} \in H$ para todo $h \in H$.
+  \end{enumerate}
+\end{definicao}
+
+\begin{proposicao}
+  Se $H$ é um subgrupo de $G$, então $H$ munido da operação restrita é um grupo.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  A associatividade é herdada de $G$ e sabemos que o inverso sempre existe em $H$ por hipótese.
+  Logo, resta verificar que o elementos neutro de $G$ está em $H$.
+  Como $H \neq \varnothing$ (também por hipótese), então existe $h \in H$ e também sabemos que $h^{-1} \in H$.
+  Assim, usando a primeira propriedade de subgrupo, segue que $h \cdot h^{-1} \in H$.
+  Mas $h \cdot h^{-1} = e$, logo, temos o desejado.
+\end{proof}
+
+\begin{exemplo}
+  $\{e\} \leqslant G$.
+\end{exemplo}
+
+\begin{exemplo}
+  $G \leqslant G$.
+\end{exemplo}
+
+\begin{exemplo}
+  Dado $d \in \bz$, temos que $d\bz \ceq \{dk : k \in \bz\}$ é um subgrupo de $(\bz, +)$.
+  De fato, se $dn, dm \in d\bz$, então $dn + dm = d(n+m) \in d\bz$ e $-dn = d(-n) \in d\bz$.
+  Logo, $d\bz$ é fechado pela soma e pelo inverso, o que nos garante que é um subgrupo.
+\end{exemplo}
+
+\begin{exemplo}
+  $(\{-1, 1\}, \cdot) \leqslant (\bq \ssm \{0\}, \cdot)$.
+\end{exemplo}
+
+\begin{exemplo}
+  $\gl_n(\br) \leqslant S_{\br^n}$.
+\end{exemplo}
+
+\begin{proposicao}
+  Seja $\{H_i\}_{i \in I}$ uma família de subgrupos de $G$.
+  Então $H \ceq \bigcap_{i \in I} H_i$ é um subgrupo de $G$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Dados $g, h \in H$, temos que $g, h \in H_i$ para todo $i \in I$.
+  Logo, como todo $H_i$ é subgrupo, $g \cdot h$ e $g^{-1}$ estão em $H_i$ para todo $i \in I$.
+  Ou seja, $g \cdot h, g^{-1} \in H$, como queríamos.
+\end{proof}
+
+\begin{definicao}
+  \index{subgrupo!gerado}
+  Dado um subconjunto não-vazio $S \subset G$, chamamos de \emph{subgrupo gerado por $S$} (denotado por $\gen{S}$) o menor subgrupo de $G$ que contém o conjunto $S$.
+  Explicitamente, se $\mc{H}_S \ceq \{H \leqslant G : S \subset H\}$, então $\gen{S} = \bigcap_{H \in \mc{H}_S} H$.
+\end{definicao}
+
+\begin{observacao}
+  Se $S = \{g_1, \ldots, g_n\}$, também denotaremos $\gen{S}$ por $\gen{g_1, \ldots, g_n}$, $\gen{g_1; \ldots; g_n}$ ou $\gen{g_1 \ldots g_n}$.
+\end{observacao}
+
+\begin{definicao}
+  \index{subgrupo!finitamente gerado}
+  Dizemos que $H \leqslant G$ é \emph{finitamente gerado} se existirem $g_1, \ldots, g_n \in G$ de modo que $H = \gen{g_1 \ldots g_n}$.
+\end{definicao}
+
+\begin{observacao}
+  Todo grupo finito é finitamente gerado, pois, se $G = \{g_1, \ldots, g_n\}$, então $G = \gen{g_1 \ldots g_n}$.
+  No entanto, nem todo grupo finitamente gerado é finito, basta observar que $(\bz, +)$ é gerado pelo número $1$.
+  Observe também que existem grupos que não são finitamente gerados, como por exemplo $(S_X, \circ)$, sendo $X$ um conjunto infinito.
+\end{observacao}
+
+\begin{definicao}
+  \index{grupo!cíclico}
+  Dizemos que um grupo $G$ é \emph{cíclico} se, e somente se, $G$ for gerado por um único elemento.
+  Ou seja, se existir $g \in G$ tal que $G = \gen{g}$.
+\end{definicao}
+
+\begin{exemplo}
+  $G = \{e\}$.
+\end{exemplo}
+
+\begin{exemplo}
+  $G = (\bz, +)$, pois $\bz = \gen{1} = \gen{-1}$.
+\end{exemplo}
+
+\begin{exemplo}
+  $(\{-1,1\},\cdot)$, pois tal grupo é gerado pelo $-1$.
+\end{exemplo}
+
+\begin{exemplo}
+  $(\{-1,1,-i,i\},\cdot) \leqslant (\bc \ssm \0, \cdot)$, pois tal grupo é gerado pelo $i$.
+\end{exemplo}
+
+\begin{observacao}
+  Nem todo grupo finitamente gerado é cíclico.
+  Um contraexemplo é o grupo $(\bz \x \bz,+) = \gen{(1,0);(0,1)}$.
+\end{observacao}
+
+\begin{proposicao}
+  Dado um grupo $G$ e $g \in G$, temos que $\gen{g} = K$, sendo $K \ceq \{\ldots,g^{-1},g^0,g^1,\ldots\}$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Por definição, $\gen{g} = \bigcap_{^{H \leqslant G}_{H \supset \{g\}}} H$.
+  Mas note que $K \leqslant G$ e que $\{g\} \subset K$.
+  Logo, $\bigcap_{^{H \leqslant G}_{H \supset \{g\}}} H \subset K$ e segue uma inclusão.
+  Por outro lado, seja $L \leqslant G$ tal que $\{g\} \subset L$.
+  Sabemos então que $g \in L$.
+  Mas como $L$ é subgrupo, $g^k \in L$ para todo $k \in \bz$.
+  Logo, $K \subset L$ e o resultado segue.
+\end{proof}
+
+\begin{definicao}
+  \index{ordem} \index{ordem!grupo}
+  Dado um grupo $G$, definimos a \emph{ordem} do grupo como sendo a cardinalidade do conjunto $G$.
+  Denotaremos a ordem do grupo por $\abs{G}$.
+\end{definicao}
+
+\begin{definicao}
+  \index{ordem!elemento}
+  A \emph{ordem} de um elemento $g \in G$, que denotaremos por $o(g)$, é a ordem do grupo $\gen{g}$.
+\end{definicao}
+
+\begin{exemplo}
+  $\bz$ tem ordem infinita e o elemento $1$ também.
+\end{exemplo}
+
+\begin{exemplo}
+  $(\bc \ssm \0, \cdot)$ tem ordem infinita, mas $i \in \bc \ssm \0$ tem ordem 4.
+\end{exemplo}
+
+\begin{proposicao}
+  $o(g) = 1$ se, e só se, $g = e$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Note que, se $o(g) = 1$ e $g \neq e$, então $\gen{g}$ tem pelo menos dois elementos, pois $e \in \gen{g}$.
+  Logo, $g$ não pode ser diferente de $e$.
+  Por outro lado, se $g = e$, então $\gen{e} = \{e\}$, pois $e^k = e$ para todo $k \in \bz$.
+  Segue o desejado.
+\end{proof}
+
+\begin{proposicao}
+  Seja $G$ um grupo finito.
+  Então $G$ é cíclico se, e somente se, $G$ possui um elemento cuja ordem é igual a de $G$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Se $G$ for cíclico, então existe $g \in G$ tal que $G = \gen{g}$.
+  Logo, $o(g) = \abs{G}$ e temos um lado da demonstração.
+  Suponha agora que $G = \{g_1, \ldots, g_n\}$ é finito e que possui um elemento cuja ordem é a mesma de $G$.
+  Ou seja, sabemos que existe $k \in \{1, \ldots, n\}$ tal que $o(g_k) = \abs{G}$.
+  Como por definição $\gen{g_k} \subset G$, resta mostrar que $G \subset \gen{g_k}$.
+  Suponha que existe $g \in G$ tal que $g \notin \gen{g_k}$.
+  Então $\{g\} \cup \gen{g_k}$ é um subconjunto de $G$ com $1 + \abs{G}$ elementos, o que é uma contradição.
+  Logo, tal $g$ não pode existir.
+\end{proof}
+
+\begin{proposicao}
+  Se $G$ é cíclico, então $G$ é abeliano.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Se $G$ é cíclico, então existe $g \in G$ tal que $G = \{g^k : k \in \bz\}$.
+  Assim, dados $g^i, g^j \in G$, temos que $g^i \cdot g^j = g^{i+j} = g^{j+i} = g^j \cdot g^i$.
+  Segue o resultado.
+\end{proof}
+
+\begin{proposicao}
+  Todo grupo de ordem 2 é cíclico.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Basta notar que, como $G = \{e, g\}$, então $G = \gen{g}$.
+\end{proof}
+
+\begin{lema}
+  \label{lema:ordem_min}
+  Dado um grupo $G$ e $g \in G$ de ordem finita, temos que $o(g) = \min\{n \in \bn : g^n = e\}$.
+\end{lema}
+
+\begin{proof}[Demonstração]
+  Primeiramente demonstraremos que, se $g$ tem ordem finita, então existe $k \in \bn$ de modo que $g^k = e$.
+  Suponha a existência de $m, n \in \bn$ tais que $m < n$ e $g^n = g^m$.
+  Então $g^{n-m} = e$ e, portanto, podemos escolher $k = n-m \in \bn$.
+  Se não existirem $m, n \in \bn$ tais que $g^n = g^m$, isso implica que a função $\bn \ni n \mapsto g^n \in \gen{g}$ é injetora, o que contradiz a hipótese de $g$ ter ordem finita.
+  Assim, considere $k = \min\{n \in \bn : g^n = e\}$.\footnote{Estamos assumindo que todo subconjunto não-vazio dos naturais possui mínimo. Uma possível demonstração desse fato pode ser feita por indução na cardinalidade dos conjuntos. Observe que no primeiro parágrafo garantimos que o subconjunto dos naturais no qual estamos procurando o mínimo é de fato não-vazio e, portanto, podemos escolher o mínimo de tal conjunto.}
+
+  Vamos agora demonstrar que $H \ceq \{e, g, \ldots, g^{k-1}\} \subset \gen{g}$ é um subgrupo de $G$ e que $\abs{H} = k$, o que implicará que $\gen{g} = H$.
+  Para verificar que $H$ é subgrupo, devemos mostrar que $H$ é fechado pelo produto e pelo inverso.
+  Comecemos pelo inverso.
+
+  Seja $g^m \in H$, $m = 0, \ldots, k-1$.
+  Se $m = 0$, então por definição $g^0 = e$ e, consequentemente, $g^0$ é seu próprio inverso.
+  Se $m > 0$, então o inverso de $g^m$ é $g^{k-m}$.
+  De fato, note que tanto $g^m$ quanto $g^{k-m}$ estão em $H$ e $g^mg^{k-m} = g^{k-m}g^m = g^k = e$.
+
+  Demonstremos agora que $H$ é fechado pelo produto.
+  Sejam $g^m, g^n \in H$.
+  Se $m+n \leqslant k-1$, então $g^mg^n = g^{m+n} \in H$ sem problemas.
+  Se $m+n > k-1$, então observe que podemos escrever $m+n$ como $kq+r$, sendo $q, r \in \bn$ tais que $0 \leqslant r < k$.\footnote{Segue do Teorema da Divisão Euclidiana.}
+  Assim, $g^mg^n = g^{m+n} = g^{kq+r} = g^{kq}g^r = g^r$, pois $g^{kq} = (g^k)^q = e^q = e$.
+  Ou seja, $g^mg^n = g^r$ e $0 \leqslant r < k$, o que implica que $H$ é fechado pelo produto e, portanto, é um subgrupo de $G$.
+
+  Verifiquemos agora que, se considerarmos $g^m, g^n \in H$ com $m \neq n$, então $g^m \neq g^n$.
+  De fato, suponha que $g^m = g^n$, mas que $m \neq n$.
+  Supondo também que $m < n$, temos que $0 < n-m \leqslant k-1$.
+  Assim, multiplicando a igualdade $g^m = g^n$ por $g^{-m}$ de ambos os lados, obtemos que $e = g^{n-m}$.
+  Contradição, pois $k$ é a menor potência de $g$ que dá o elemento neutro.
+  Logo, com isso demonstramos $\abs{H} = k$.
+
+  Finalmente, como $\gen{g} = \bigcap_{^{L \leqslant G}_{g \in L}} L$ e $H$ é um subgrupo de $G$ tal que $g \in H$, então $\gen{g} \subset H$.
+  Mas por definição temos que $H \subset \gen{g}$.
+  Logo, a igualdade é válida e o resultado segue, pois $o(g) = \abs{\gen{g}} = \abs{H} = k$.
+\end{proof}
+
+\begin{observacao}
+  \label{obs:ordem_finita}
+  Note que essa demonstração também nos garante que, se existir $n \in \bn$ de modo que $g^n = e$, então $o(g) < \infty$, basta repetir o argumento a partir da definição de $k$ e $H$.
+\end{observacao}
+
+\begin{lema} 
+  \label{lema:ordem_divide}
+  Seja $G$ um grupo e $g \in G$.
+  Se $o(g) = n$ e $g^d = e$, então $n$ divide $d$.
+\end{lema}
+
+\begin{proof}[Demonstração]
+  Como já sabemos que, se $o(g) = n$, então $n$ é o menor natural tal que $g^n = e$, temos que $d > n$ (a princípio podemos ter $d < 0$, mas nesse caso $-d > n$ e $g^{-d} = e$, então de fato podemos assumir que $d > n$ sem perda de generalidade).
+  Mais uma vez usando que $d = nq + r$ e que $0 \leqslant r < n$, temos que $e = g^d = g^{nq+r} = g^{nq}g^r = g^r$.
+  Mas se $0 < r < n$, teríamos uma contradição com a minimalidade de $n$.
+  Logo, $r = 0$ e, portanto, $d = nq$.
+\end{proof}
+
+\begin{lema}
+  Seja $(G, +)$ um grupo abeliano e $n \geq 1$.
+  Os conjuntos $G[n] \ceq \{g \in G : ng = g + \overset{n}{\ldots} + g = 0\}$ e $G_{\tor} \ceq \{g \in G : o(g) < \infty\}$ são subgrupos de $G$.
+\end{lema}
+
+\begin{proof}[Demonstração]
+  Primeiramente verifiquemos que $G[n]$ é um subgrupo de $G$.
+  Dados $g, h \in G[n]$, queremos demonstrar que $n(g+h) = 0$.
+  Mas note que isso segue diretamente do fato de que $n(g+h) = (g+h) + \overset{n}{\ldots} + (g+h) = g + \overset{n}{\ldots} + g + h + \overset{n}{\ldots} + h = 0 + 0 = 0$, pois, pela comutatividade, podemos mover todos os $g$s para a esquerda e os $h$s para a direita.
+  Resta verificar que, se $g \in G[n]$, então $-g \in G[n]$.
+  Para tal, defina $-g \ceq g + \overset{n-1}{\ldots} + g$.
+  Note que $-g \in G[n]$, pois $n(-g) = n(n-1)g = (n-1)0 = 0$.
+  Finalmente, $g+(-g) = g + (n-1)g = ng = 0$ e o resultado segue.
+
+  Agora verifiquemos que $G_{\tor}$ é um subgrupo de $G$.
+  Dados $g, h \in G_{\tor}$, demonstremos que $(g+h) \in G_{\tor}$.
+  Seja $n = o(g)$ e $m = o(h)$.
+  Então, por definição, $ng = mh = 0$.
+  Se mostrarmos que existe $k \in \bn$ de modo que $k(g+h) = 0$, o resultado segue da Observação~\ref{obs:ordem_finita}.
+  Considerando $k = mn$, temos que $k(g+h) = mn(g+h) = mng + nmh = 0 + 0 = 0$.
+  Logo, $G_{\tor}$ é fechado pela soma.
+  Para ver que $G_{\tor}$ é fechado pelo inverso, note que o inverso de $g \in G_{\tor}$ será novamente $(n-1)g$.
+  De fato, $(n-1)g + g = ng = 0$ e $o((n-1)g) < \infty$, pois $n(n-1)g = (n-1)ng = 0$.
+\end{proof}
+
+\begin{proposicao}
+  \label{prop:subgrupo_ciclico}
+  Se $G$ é um grupo cíclico, então todo subgrupo de $G$ também é cíclico.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Seja $H$ subgrupo de $G$ e suponha que $G = \gen{g}$.
+  O caso em que $H = \{e\}$ é trivialmente válido, então podemos desconsiderá-lo.
+  Note que, como $G = \{g^k : k \in \bz\}$, temos que $H$ também será formado por potências de $g$.
+  Seja $n > 0$ o menor natural de modo que $g^n \in H$.
+  Note que de fato existe tal $n$ pois $H \neq \{e\}$ implica que existe $k \in \bz \ssm \0$ de modo que $g^k \in H$.
+  Se $k > 0$, então podemos tomar o mínimo sem problemas.
+  Se $k < 0$, então $-k > 0$ e $g^{-k} \in H$ pois $H$ é subgrupo e, portanto, fechado pelo inverso.
+
+  Mostremos que $H = \gen{g^n}$.
+  Que $\gen{g^n} \subset H$ é fácil ver, basta usar a caracterização de $\gen{g^n}$ como sendo a interseção dos subgrupos de $G$ que contêm $g^n$.
+  Por outro lado, se $h \in H$, temos que $h = g^k$ para algum $k \in \bz$.
+  Logo, $k = qn + r$, sendo $0 \leqslant r < n$.
+  Assim, $g^k = g^{qn+r} = g^{qn}g^r$.
+  Como $g^k, g^{qn} \in H$, então $g^r = g^{k-qn} = g^kg^{-qn} \in H$.
+  No entanto, tomamos $n$ como sendo o menor natural maior do que $0$ de modo que $g^n \in H$.
+  Logo, $r = 0$ e $h = g^k = g^{qn} \in \gen{g^n}$.
+  Temos a outra inclusão e o resultado segue.
+\end{proof}
+
+\begin{proposicao} 
+  \label{prop:ordem_mdc}
+  Se $G$ é um grupo cíclico e finito de ordem $n$, então $o(g^k) = \frac{n}{\mdc{n}{k}}$.
+  Em particular, $G$ tem $\phi(n) \ceq \abs{\{k \in \bn : 1 \leqslant k \leqslant n, \ \mdc{n}{k} = 1\}}$ geradores.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Seja $m = \mdc{n}{k}$.
+  Temos então que existem $q_1, q_2 \in \bn$ tais que $n = mq_1$, $k = mq_2$ e $\mdc{q_1}{q_2} = 1$.
+  Provemos a última igualdade.
+  Se $\mdc{q_1}{q_2} = q$, então, como existem $s_1, s_2 \in \bn$ tais que $q_1 = qs_1$ e $q_2 = qs_2$, teríamos que $n = mq_1 = mqs_1$ e $k = mq_2 = mqs_2$.
+  Ou seja, $mq$ divide $n$ e $k$ ao mesmo tempo.
+  Mas $m$ é o maior divisor comum de ambos.
+  Logo, $mq \leqslant m$.
+  Como o mdc de dois números é sempre maior ou igual a $1$, $q$ obrigatoriamente deve ser $1$ para que a desigualdade seja satisfeita (que no caso será uma igualdade).
+
+  Agora observe que, como $o(g) = n$ implica que $g^n = e$ (Lema~\ref{lema:ordem_min}), então $(g^k)^{q_1} = g^{kq_1} = g^{mq_1q_2} = g^{nq_2} = e$.
+  Logo, $o(g^k)$, que chamaremos de $\l$, divide $q_1$ (Lema~\ref{lema:ordem_divide}).
+  Mas também sabemos que $(g^k)^{\l} = e$ pela definição de $\l$ ser a ordem de $g^k$.
+  Logo, $n$ divide $k\l$.
+  Assim, temos $q,r \in \bn$ tais que $k\l = qn$ e $q_1 = r\l$.
+  Finalmente, como $k = mq_2$, segue, por um lado, que $k\l = mq_2\l$, e, por outro lado, que $k\l = qn = qmq_1 = qmr\l$.
+  Ou seja, $mq_2\l = qmr\l$, o que implica que $q_2 = qr$, e, portanto, que $r$ divide $q_1$ e $q_2$.
+  No entanto, $\mdc{q_1}{q_2} = 1$ e isso implica que $r = 1$.
+  Acabou, pois se $r = 1$ então $n = mq_1 = \mdc{n}{k}r\l = \mdc{n}{k}o(g^k)$.
+\end{proof}
+
+\begin{proposicao}
+  Se $G$ é um grupo cíclico e finito de ordem $n$, então para cada divisor $m$ de $n$ existe um único subgrupo de $G$ de ordem $m$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Primeiramente demonstremos que tal subgrupo existe.
+  Seja $m$ divisor de $n$ e suponha que $n = mk$, sendo $k \in \bn$.
+  Então $\gen{g^k}$ é o subgrupo desejado.
+  De fato, note que, pela Proposição~\ref{prop:ordem_mdc}, sabemos calcular a ordem de $g^k$, que é dada por $\frac{n}{\mdc{n}{k}}$.
+  Assim, se mostrarmos que $\frac{n}{\mdc{n}{k}} = m$, teremos que $\gen{g^k}$ é um subgrupo de ordem $m$.
+  Definindo $\l \ceq \mdc{n}{k}$, temos $q_1, q_2 \in \bn$ tais que $n = q_1\l$, $k = q_2\l$ e $\mdc{q_1}{q_2} = 1$.
+  No entanto, por um lado temos que $n = mk = q_1\l$ e, por outro, $mk = mq_2\l$.
+  Ou seja, $q_1 = mq_2$.
+  Mas se $q_2$ divide $q_1$ e $\mdc{q_1}{q_2} = 1$ por hipótese, segue que $q_2 = 1$.
+  Portanto, $k = q_2\l = \l = \mdc{n}{k}$, que era o que queríamos.
+
+  Agora verifiquemos a unicidade.
+  Sejam $H_1$ e $H_2$ dois subgrupos de $G$ de ordem $m$.
+  Já sabemos que tais subgrupos são cíclicos e que podem ser escritos como $\gen{g^i}$ e $\gen{g^j}$, com $i,j > 0$ (basta ver a demonstração da Proposição~\ref{prop:subgrupo_ciclico}).
+  Se $i = j$, acabou.
+  Suponha então que $i < j$ e escreva $j = iq+r$, sendo $0 \leqslant r < i$.
+  Como a ordem de ambos os grupos é $m$, observe que $e = g^{mj} = g^{m(iq+r)} = g^{miq}g^r = g^r$.
+  Ou seja, $g^r \in \gen{g^i}$.
+  Mas se $g^r \in \gen{g^i}$, $r$ é múltiplo de $i$.
+  No entanto, $0 \leqslant r < i$ por hipótese.
+  Logo, o único modo de $r$ ser múltiplo de $i$ é se $r$ for $0$, o que implica que $j = iq$ e, portanto, $g^j \in \gen{g^i}$.
+  Assim, $\gen{g^j} \subset \gen{g^i}$ e o resultado segue pelo fato de que ambos os conjuntos têm a mesma cardinalidade.
+\end{proof}
+
+\begin{definicao}
+  \index{morfismo} \index{homomorfismo}
+  Sejam $(G, \star)$ e $(H, \cdot)$ grupos.
+  Um \emph{(homo)morfismo de $G$ em $H$} é uma função $\phi:G \to H$ que satisfaz $\phi(g_1 \star g_2) = \phi(g_1) \cdot \phi(g_2)$ para quaisquer $g_1, g_2 \in G$.
+\end{definicao}
+
+\begin{exemplo}
+  Sejam $G = (\bz_2, +)$ e $H = (\{-1,1\}, \cdot)$.
+  Defina $\phi:G \to H$ como $\phi([0]) = 1$ e $\phi([1]) = -1$.
+  \begin{align*}
+    \phi([0]+[0]) & = \phi([0]) =  1 =   1  \cdot   1  = \phi([0]) \cdot \phi([0]), \\
+    \phi([0]+[1]) & = \phi([1]) = -1 =   1  \cdot (-1) = \phi([0]) \cdot \phi([1]), \\
+    \phi([1]+[0]) & = \phi([1]) = -1 = (-1) \cdot   1  = \phi([1]) \cdot \phi([0]), \\
+    \phi([1]+[1]) & = \phi([0]) =  1 = (-1) \cdot (-1) = \phi([1]) \cdot \phi([1]).
+  \end{align*}
+\end{exemplo}
+
+\begin{definicao}
+  \index{monomorfismo}
+  \index{morfismo!monomorfismo}
+  \index{epimorfismo}
+  \index{morfismo!epimorfismo}
+  \index{isomorfismo}
+  \index{morfismo!isomorfismo}
+  \index{automorfismo}
+  \index{morfismo!automorfismo}
+  Um morfismo $\phi:G \to H$ é chamado de \emph{monomorfismo} se $\phi$ for uma função injetora; de \emph{epimorfismo} se for sobrejetora; de \emph{isomorfismo} se for bijetora; e de \emph{automorfismo} se for um isomorfismo e $H = G$.
+\end{definicao}
+
+\begin{exemplo}
+  Sejam $G$ um grupo e $g \in G$ um elemento qualquer.
+  Mostremos que o morfismo
+  \begin{align*}
+    \phi_g:G & \to G \\
+           x & \mapsto gxg^{-1}
+  \end{align*}
+  é um isomorfismo.
+
+  Primeiramente verifiquemos que é morfismo.
+  Dados $g_1, g_2 \in G$, temos que:
+  \begin{equation}
+    \phi_g(g_1g_2) = g(g_1g_2)g^{-1} = (gg_1g^{-1})(gg_2g^{-1}) = \phi_g(g_1)\phi_g(g_2).
+  \end{equation}
+  Portanto, $\phi_g$ é de fato um morfismo.
+  Agora verifiquemos a injetividade.
+  Dados $g_1, g_2 \in G$ distintos, temos que $\phi_g(g_1) = gg_1g^{-1} \neq gg_2g^{-1} = \phi_g(g_2)$, pois, caso contrário, poderíamos simplesmente multiplicar por $g^{-1}$ à esquerda e $g$ à direita e obteríamos que $g_1 = g_2$, o que contraria a hipótese.
+  Por fim, dado $g_1 \in G$, temos que $g_1 = g(g^{-1}g_1g)g^{-1} = \phi_g(g^{-1}g_1g)$.
+  Logo, $\phi_g$ é sobrejetora e o resultado segue.
+\end{exemplo}
+
+\begin{definicao}
+  \index{grupo!de automorfismos}
+  \index{grupo!interno}
+  O conjunto
+  \begin{equation}
+    \Inn(G) \ceq \{\phi_g:G \to G : g \in G\}
+  \end{equation}
+  é um subgrupo de
+  \begin{equation}
+    \Aut(G) \ceq \{\phi:G \to G : \text{$\phi$ é um isomorfismo}\}
+  \end{equation}
+  e chamamos tais grupos de \emph{grupo interno (de $G$)} e \emph{grupo de automorfismos (de $G$)}, respectivamente.
+\end{definicao}
+
+\begin{proposicao}
+  \label{prop:propriedades_morfismo}
+  Dado um morfismo de grupos $\phi:G \to H$, temos que:
+  \begin{enumerate}
+    \item $\phi(e_G) = e_H$;
+    \item $\phi(g^{-1}) = \phi(g)^{-1}$;
+    \item se $\phi$ for um isomorfismo, então $\phi^{-1}$ também é um morfismo;
+    \item se $L \leqslant G$, então $\phi(L) \leqslant H$;
+    \item se $K \leqslant H$, então $\phi^{-1}(K) \ceq \{g \in G : \phi(g) \in K\}$ é um subgrupo de $G$.
+  \end{enumerate}
+\end{proposicao}
+
+\begin{proof}[Demonstração de 1]
+  Basta observar que $\phi(e_G) = \phi(e_Ge_G) = \phi(e_G)\phi(e_G)$ e que multiplicando por $\phi(e_G)^{-1}$ dos dois lados obtemos $e_H = \phi(e_G)$.
+\end{proof}
+
+\begin{proof}[Demonstração de 2]
+  Se mostrarmos que $\phi(g)\phi(g^{-1}) = e_H$, então a unicidade do inverso nos garante o resultado.
+  Mas $\phi(g)\phi(g^{-1}) = \phi(gg^{-1}) = \phi(e_G) = e_H$.
+  Logo, temos o desejado.
+\end{proof}
+
+\begin{proof}[Demonstração de 3]
+  Queremos verificar que $\phi^{-1}(h_1h_2) = \phi^{-1}(h_1)\phi^{-1}(h_2)$ para quaisquer $h_1, h_2 \in H$.
+  Mas note que, como $\phi$ é uma função bijetora, então existem $g_1, g_2 \in G$ de modo que $h_1 = \phi(g_1)$ e $h_2 = \phi(g_2)$.
+  Logo,
+  \begin{equation}
+    \phi^{-1}(h_1h_2) = \phi^{-1}(\phi(g_1)\phi(g_2)) = \phi^{-1}(\phi(g_1g_2)) = g_1g_2 = \phi^{-1}(h_1)\phi^{-1}(h_2)
+  \end{equation}
+  e o resultado segue.
+  Note que a hipótese de $\phi$ ser injetora é usada para garantir que $\phi^{-1}(\phi(g_1g_2)) = g_1g_2$ e que $\phi^{-1}(h_i) = g_i$.
+\end{proof}
+
+\begin{proof}[Demonstração de 4]
+  Dados $h_1, h_2 \in \phi(L)$, queremos demonstrar que $h_1h_2, h_1^{-1} \in \phi(L)$.
+  Por definição, temos $g_1, g_2 \in L$ tais que $\phi(g_1) = h_1$ e $\phi(g_2) = h_2$.
+  Usando o fato de que $L$ é subgrupo, temos que $g_1g_2, g_1^{-1} \in L$.
+  Logo, $\phi(g_1g_2) = \phi(g_1)\phi(g_2) = h_1h_2 \in \phi(L)$ e $\phi(g_1^{-1}) = \phi(g_1)^{-1} = h_1^{-1} \in \phi(L)$, como queríamos.
+\end{proof}
+
+\begin{proof}[Demonstração de 5]
+  Sejam $g_1, g_2 \in \phi^{-1}(K)$.
+  Queremos demonstrar que $g_1g_2, g_1^{-1} \in \phi^{-1}(K)$, isto é, que $\phi(g_1g_2), \phi(g_1^{-1}) \in K$.
+  Mas $\phi(g_1), \phi(g_2) \in K$ por definição e $K$ é subgrupo.
+  Logo, $\phi(g_1)^{-1} = \phi(g_1^{-1})$ e $\phi(g_1)\phi(g_2) = \phi(g_1g_2)$ estão em $K$, como queríamos.
+\end{proof}
+
+\begin{definicao}
+  \index{núcleo}
+  \index{kernel}
+  Dado um morfismo de grupos $\phi:G \to H$, definimos o \emph{núcleo de $\phi$} como sendo o conjunto:
+  \begin{equation}
+    \ker(\phi) \ceq \{g \in G : \phi(g) = e_H\}.
+  \end{equation}
+  Também chamaremos o núcleo de \emph{kernel}.
+\end{definicao}
+
+\begin{proposicao}
+  $\ker(\phi)$ é um subgrupo de $G$.
+\end{proposicao}
+
+\begin{proof}
+  Se $g_1, g_2 \in \ker(\phi)$, então temos que
+  $\phi(g_1g_2) = \phi(g_1)\phi(g_2) = e_He_H = e_H$,
+  o que implica que $g_1g_2 \in \ker(\phi)$.
+  Pelo segundo item da Proposição~\ref{prop:propriedades_morfismo}, também temos que $\phi(g^{-1}) = \phi(g)^{-1} = e_H^{-1} = e_H$, o que implica que $g^{-1} \in \ker(\phi)$.
+  Segue o resultado.
+\end{proof}
+
+\begin{observacao}
+  $S_n$ é finito e sua ordem é $n!$.
+\end{observacao}
+
+\begin{exemplo}
+  Denotaremos por
+  $\permut{1 & 2 & 3 & 4 & \ldots & n}{1 & 3 & 2 & 4 & \ldots & n}$
+  a permutação $f:\{1, \ldots, n\} \to \{1, \ldots, n\}$ definida como $f(1) = 1$, $f(2) = 3$, $f(3) = 2$ e $f(k) = k$ para $k \geq 4$.
+  Chame tal permutação de $\sigma$ e considere $\tau \ceq \permut{1 & 2 & 3 & 4 & \ldots & n}{3 & 2 & 1 & 4 & \ldots & n}$.
+  Observe que $\tau(\sigma(1)) = \tau(1) = 3$ e que $\sigma(\tau(1)) = \sigma(3) = 2$.
+  Ou seja, $\sigma \circ \tau \neq \tau \circ \sigma$, o que implica que $S_n$ não é abeliano para $n \geq 3$.
+\end{exemplo}
+
+\begin{definicao}
+  \index{ciclo!$k$-ciclo}
+  \index{transposição}
+  Dados $a_1, \ldots, a_k \in \{1, \ldots, n\}$, denotaremos por $\permut{a_1 & a_2 & \ldots & a_k} \in S_n$ a permutação $\sigma$ definida como:
+  \begin{equation}
+    \sigma(x) =
+    \begin{cases}
+      a_{i+1}, & \text{se $x = a_i$ e $i = 1, \ldots, k-1$}, \\
+      a_1,     & \text{se $x = a_k$}, \\
+      x,       & \text{se $x \in \{1, \ldots, n\} \ssm \{a_1, \ldots, a_k\}$}.
+    \end{cases}
+  \end{equation}
+  Chamaremos tais permutações de \emph{$k$-ciclos} e, se $k = 2$, de \emph{transposições}.
+\end{definicao}
+
+\begin{exemplo}
+  O ciclo $\permut{2 & 4 & 1} \in S_5$ é o mesmo que $\permut{1 & 2 & 3 & 4 & 5}{2 & 4 & 3 & 1 & 5}$, que por sua vez é o mesmo que a permutação $\sigma:\{1,\ldots,5\} \to \{1,\ldots,5\}$ definida como $\sigma(1) = 2$, $\sigma(2) = 4$, $\sigma(3) = 3$, $\sigma(4) = 1$ e $\sigma(5) = 5$.
+\end{exemplo}
+
+\begin{definicao}
+  \index{ciclo!disjuntos}
+  Dizemos que dois ciclos $\permut{a_1 & \ldots & a_m}$ e $\permut{b_1 & \ldots & b_n}$ são \emph{disjuntos} se $\{a_1, \ldots, a_m\} \cap \{b_1, \ldots, b_n\} = \varnothing$.
+\end{definicao}
+
+\begin{proposicao}
+  Ciclos disjuntos comutam.
+\end{proposicao}
+
+\begin{proof}
+  Sejam $\sigma \ceq \permut{a_1 & a_2 & \ldots & a_m}$ e $\tau \ceq \permut{b_1 & b_2 & \ldots & b_n}$ dois ciclos disjuntos.
+  Queremos demonstrar que $\sigma \circ \tau = \tau \circ \sigma$.
+  Seja $k \in \{1, \ldots, n\}$ e note que temos três casos a considerar:
+  (1) $k \notin \{a_1, \ldots, a_m\} \cup \{b_1, \ldots, b_n\}$;
+  (2) $k = a_i$ para algum $i \in \{1, \ldots, m\}$;
+  e (3) $k = b_j$ para algum $j \in \{1, \ldots, n\}$.
+  No primeiro caso é fácil ver que $\sigma(\tau(k)) = \tau(\sigma(k))$, pois ambos os ciclos deixarão $k$ fixo por definição, ie, $\sigma(\tau(k)) = \sigma(k) = k = \sigma(k) = \tau(\sigma(k))$.
+  Agora suponha que $k = a_i$.
+  Como os ciclos são disjuntos, $a_i$ e $a_{i+1}$ não estão em $\{b_1,\ldots,b_n\}$ (considere $a_{m+1} = a_1$).
+  Logo, $\tau(a_i) = a_i$ e $\tau(a_{i+1}) = a_{i+1}$.
+  Mas então $\sigma(\tau(a_i)) = \sigma(a_i) = a_{i+1} = \sigma(a_i) = \tau(\sigma(a_i))$.
+  Segue o desejado, pois a demonstração do terceiro caso é análoga à do segundo caso.
+\end{proof}
+
+\begin{proposicao}
+  \label{prop:decomposicao_ciclos_disjuntos}
+  Sejam $n \geq 2$ e $\sigma \in S_n \ssm \{\id\}$.
+  Então $\sigma$ pode ser escrita de forma única como produto de ciclos disjuntos.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Como $\sigma \neq \id$, existe algum $i \in \{1, \ldots, n\}$ tal que $\sigma(i) \neq i$.
+  Considere então o ciclo gerado por $i$, ie, $\sigma_i = \permut{i & \sigma(i) & \sigma^2(i) & \ldots & \sigma^r(i)}$.
+  Note que estamos assumindo que $r$ é o maior natural de modo que $\sigma^r(i) = i$ e $\sigma^r(i) \neq \sigma^k(i)$ para $k < r$.
+  Se $r = n-1$, então $\{i, \sigma(i), \ldots, \sigma^{n-1}(i)\} = \{1, \ldots, n\}$ e isso implica que $\sigma = \sigma_i$.
+  De fato, dado $j \in \{1, \ldots, n\}$, sabemos que $j = \sigma^k(i)$ para algum $k \in \{0, \ldots, n-1\}$.
+  Logo, $\sigma(j) = \sigma(\sigma^k(i)) = \sigma_i(\sigma^k(i)) = \sigma_i(j)$ e o resultado segue a menos da unicidade.
+
+  Assumamos agora que $r < n-1$ e seja $j \in \{1, \ldots, n\} \ssm \{i, \sigma(i), \ldots, \sigma^r(i)\}$.
+  Considerando o ciclo gerado por $j$, ie, $\sigma_j = \permut{j & \sigma(j) & \ldots & \sigma^s(j)}$, note que $\sigma_j$ também é finito e que
+  $\{i, \sigma(i), \ldots, \sigma^r(i)\} \cap \{j,\sigma(j),\ldots,\sigma^s(j)\} = \varnothing$.
+  De fato, se existisse um elemento na interseção, teríamos que $\sigma^{k_1}(i) = \sigma^{k_2}(j)$ para algum par $(k_1, k_2)$, o que implicaria que $j = \sigma^{s+1}(j) = \sigma^{s+1-k_2}(\sigma^{k_2}(j)) = \sigma^{s+1-k_2}(\sigma^{k_1}(i))$.
+  Absurdo, pois havíamos tomado $j$ fora do ciclo gerado por $\sigma_i$.
+  Repetindo o mesmo processo com $\l \in \{1, \ldots, n\} \ssm \left(\{i, \sigma(i), \ldots, \sigma^r(i)\} \cup \{j, \sigma(j), \ldots, \sigma^s(j)\}\right)$, podemos construir um novo ciclo $\sigma_{\l}$ disjunto dos anteriores.
+  No entanto, como o conjunto $\{1, \ldots, n\}$ é finito, uma hora esse processo deve acabar, e com isso teremos que $\sigma = \sigma_i \circ \sigma_j \circ \sigma_l \circ \ldots \circ \sigma_t$, sendo cada um desses ciclos disjuntos.
+  
+  Por fim, demonstremos a unicidade.
+  Suponha que $\sigma$ também possa ser escrita como a seguinte composição de ciclos disjuntos: $\sigma = \tau_a \circ \tau_b \circ \ldots \circ \tau_v$.
+  Como $\sigma(i) \neq i$, existe $k$ tal que $\sigma(i) = \tau_k(i) \neq i$. Sem perda de generalidade, pois ciclos disjuntos comutam, podemos supor que $k = a$.
+  Vamos mostrar que $\sigma_i = \tau_a$.
+  Note que já sabemos que $i$ está em ambos os ciclos e que $\sigma(i) = \tau_a(i)$.
+  Como os ciclos $\tau_k$'s são disjuntos de $\tau_a$, então todos eles deixam $\tau_a(i)$ fixo e, consequentemente, também deixam $\tau_a(\sigma(i))$ fixo.
+  Logo, $\tau_a(\sigma(i)) = \sigma(\sigma(i))$.
+  De maneira similar, ie, observando que os ciclos são sempre disjuntos, teremos que $\tau_a(\sigma^{m-1}(i)) = \sigma^m(i) = \sigma_i(\sigma^{m-1}(i))$ para todo $m \in \bn$, o que implica que $\tau_a = \sigma_i$.
+  Note que de modo análogo nós podemos demonstrar que $\tau_b = \sigma_j$ e assim por diante.
+  Assim, a menos da ordem dos ciclos, que não influencia pois eles comutam, temos que a decomposição da permutação em ciclos disjuntos existe e é única.
+\end{proof}
+  
+\begin{exemplo}
+  $\permut{1 & 2 & 3}{3 & 2 & 1} = \permut{1 & 3}$.
+\end{exemplo}
+
+\begin{exemplo}
+  $\permut{1 & 2 & 3 & 4 & 5}{4 & 5 & 1 & 3 & 2}
+  = \permut{1 & 4 & 3} \permut{2 & 5}$.
+\end{exemplo}
+
+\begin{exemplo}
+  $\permut{1 & 2 & 3 & 4 & 5 & 6 & 7 & 8}{3 & 1 & 2 & 7 & 8 & 6 & 4 & 5}
+  = \permut{1 & 3 & 2} \permut{4 & 7} \permut{5 & 8}$.
+\end{exemplo}
+
+\begin{exemplo}
+  $\permut{1 & 2 & 3 & 4 & 5 & 6 & 7 & 8}{3 & 7 & 5 & 1 & 6 & 8 & 2 & 4}
+  = \permut{1 & 3 & 5 & 6 & 8 & 4} \permut{2 & 7}$.
+\end{exemplo}
+
+\begin{proposicao}
+  $k$-ciclos têm ordem $k$, ie, se $\sigma = \permut{a_1 & \ldots & a_k}$ é um $k$-ciclo, então $\sigma^k = \id$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Vamos mostrar que $\sigma^k(a_i) = a_i$ para todo $a_i \in \{a_1, \ldots, a_k\}$.
+  Note que $\sigma(a_i) = a_{i+1}$ e que $\sigma(a_{i+1}) = \sigma(\sigma(a_i)) = \sigma^2(a_i) = a_{i+2}$.
+  Logo, como o ciclo tem tamanho $k$, então $\sigma^{k-i+1}(a_i) = a_1$ e $\sigma^{i-1}(a_1) = a_i$.
+  Assim, segue que $a_i = \sigma^{i-1}(a_1) = \sigma^{k-i+1+i-1}(a_i) = \sigma^k(a_i)$, como queríamos.
+\end{proof}
+
+\begin{observacao}
+  Se escrevermos $\sigma$ como um produto de ciclos disjuntos, ie, $\sigma = \sigma_1 \circ \ldots \circ \sigma_r$, então $\sigma^d = \sigma_1^d \circ \ldots \circ \sigma_r^d$.
+\end{observacao}
+
+\begin{lema}
+  \label{lema:decomposicao_transposicoes}
+  Todo $k$-ciclo pode ser escrito como produto de transposições.
+\end{lema}
+
+\begin{proof}[Demonstração]
+  Verifiquemos que $\permut{a_1 & \ldots & a_k} = \permut{a_1 & a_k} \permut{a_1 & a_{k-1}} \ldots \permut{a_1 & a_2}$.
+  De fato, seja $m \in \{1, \ldots, n\}$ tal que $m \notin \{a_1, \ldots, a_k\}$.
+  Então
+  \begin{equation}
+    \permut{a_1 & \ldots & a_k}(m) = m = \permut{a_1 & a_k} \permut{a_1 & a_{k-1}} \ldots \permut{a_1 & a_2}(m)
+  \end{equation}
+  e temos o desejado.
+  Suponha agora que $m \in \{a_1, \ldots, a_k\}$.
+  Logo, $m = a_i$ para algum $i$ e
+  \begin{equation}
+    \permut{a_1 & \ldots & a_k}(a_i) = a_{i+1} = \permut{a_1 & a_k} \ldots \permut{a_1 & a_{i+1}} \permut{a_1 & a_i} \ldots \permut{a_1 & a_2}(a_i) = a_{i+1},
+  \end{equation}
+  como queríamos.
+\end{proof}
+
+\begin{exemplo}
+  $\permut{1 & 2 & 3} = \permut{1 & 3} \permut{1 & 2}$ e $\permut{1 & 2 & 3} = \permut{2 & 1} \permut{2 & 3}$.
+  Note então que a decomposição em transposições não é única.
+\end{exemplo}
+
+\begin{corolario}
+  Toda permutação $\sigma \in S_n$ pode ser escrita como produto de transposições.
+\end{corolario}
+
+\begin{proof}[Demonstração]
+  Segue diretamente da Proposição~\ref{prop:decomposicao_ciclos_disjuntos} e do Lema~\ref{lema:decomposicao_transposicoes}.
+\end{proof}
+
+\begin{exemplo}
+  $\permut{1 & 2 & 3 & 4 & 5}{4 & 5 & 1 & 3 & 2} = \permut{1 & 4 & 3} \permut{2 & 5} = \permut{1 & 3} \permut{1 & 4} \permut{2 & 5}$.
+\end{exemplo}
+
+\begin{definicao}
+  \index{permutação!par}
+  \index{permutação!ímpar}
+  Dizemos que uma permutação $\sigma \in S_n$ é \emph{par} se $\sigma$ puder ser escrita como produto de uma quantidade par de transposições.
+  Caso contrário, dizemos que $\sigma$ é \emph{ímpar}.
+\end{definicao}
+
+\begin{proposicao}
+  \index{grupo!alternante}
+  O conjunto das permutações pares de $S_n$ ($n > 1$), que denotaremos por $A_n$, é um subgrupo de $S_n$.
+  Chamamos $A_n$ de \emph{grupo alternante}.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+ Primeiramente note que $\id \in A_n$, pois $\id = \permut{1 & 2} \permut{1 & 2}$.
+ Agora considere $\sigma, \tau \in A_n$.
+ Note que $\sigma \circ \tau \in A_n$, pois se decompusermos $\sigma$ em $2k_1$ fatores e $\tau$ em $2k_2$ fatores, então podemos decompor $\sigma \circ \tau$ em $2(k_1 + k_2)$ fatores.
+ Também observe que, se $\sigma \in A_n$, então $\sigma^{-1} \in A_n$, pois, caso contrário, $\sigma \circ \sigma^{-1} = \id \notin A_n$, o que seria uma contradição.
+\end{proof}
+
+\begin{proposicao}
+  $A_n$ tem ordem $n!/2$.
+\end{proposicao}
+
+\begin{proof}[Demonstração]
+  Sejam $Y$ o conjunto das permutações ímpares, $\phi:A_n \to Y$ a função definida por $\phi(\sigma) \ceq \sigma \circ \permut{1 & 2}$, e $\psi:Y \to A_n$ a função definida por $\psi(\tau) = \tau \circ \permut{1 & 2}$.
+  Mostremos que $\phi$ e $\psi$ são injetoras.
+  Sejam $\sigma, \tau \in A_n$ tais que $\sigma \neq \tau$.
+  Temos então que $\phi(\sigma) = \sigma \circ \permut{1 & 2} \neq \tau \circ \permut{1 & 2} = \phi(\tau)$, pois caso contrário poderíamos multiplicar pelo inverso de $\permut{1 & 2}$ à direita e obteríamos que $\sigma = \tau$.
+  Por outro lado, observe que o mesmo argumento pode ser usado para demonstrar que $\psi$ é injetora.
+  Consequentemente, o Teorema de Cantor--Schroeder--Bernstein nos garante que $Y$ e $A_n$ têm a mesma cardinalidade.
+  Assim, como $S_n = A_n \cup Y$ e $A_n \cap Y = \varnothing$, temos que $n! = \abs{S_n} = \abs{A_n} + \abs{Y} = 2\abs{A_n}$.
+\end{proof}
+
+\begin{exemplo}
+  \begin{equation}
+    S_3 = \{\id, \permut{1 & 2}, \permut{1 & 3}, \permut{2 & 3}, \permut{1 & 2 & 3}, \permut{1 & 3 & 2}\}
+  \end{equation}
+  \begin{equation}
+    A_3 = \{\id, \permut{1 & 2 & 3}, \permut{1 & 3 & 2}\}.
+  \end{equation}
+\end{exemplo}
+
+\begin{teorema}[Cayley]
+  \label{teorema:cayley}
+  Se $G$ é finito e tem ordem $n$, então existe um morfismo injetor $\phi:G \to S_n$.
+\end{teorema}
+
+\begin{proof}[Demonstração]
+  Dado $g \in G$, seja $\phi_g:G \to G$ a função definida por $\phi_g(x) \ceq gx$.
+  Mostremos que $\phi_g$ é uma bijeção.
+  Dados $x, y \in G$ distintos, temos que $\phi_g(x) = gx \neq gy = \phi_g(y)$ pois podemos cancelar o $g$ à esquerda e usar a hipótese de que $x \neq y$.
+  Note agora que, dado $x \in G$, temos que $x = \phi_g(g^{-1}x)$.
+  Logo, $\phi_g$ é sobrejetora e com isso demonstramos que $\phi_g \in S_n$ para todo $g \in G$.
+
+  Por fim, defina $\phi:G \to S_n$ como $\phi(g) = \phi_g$.
+  Verifiquemos que $\phi$ é um morfismo injetor.
+  Dados $x, y \in G$, temos que:
+  \begin{equation}
+    \phi(xy)(g) = \phi_{xy}(g) = xyg = x(yg) = \phi_x(\phi_y(g)) = (\phi_x \circ \phi_y)(g).
+  \end{equation}
+  Logo, $\phi$ é um morfismo.
+  Para ver que $\phi$ é injetor, assuma que $\phi(x) = \phi(y)$.
+  Então, como $\phi_x(g) = \phi_y(g)$ para todo $g \in G$, em particular tal igualdade é válida para $g = e$.
+  Logo, $x = y$ e o resultado segue.
+\end{proof}
+
+\begin{definicao}
+  \index{grupo!diedral}
+  O grupo \emph{diedral}, denotado por $D_{2n}$, é o grupo de simetrias de um $n$-ágono regular.
+\end{definicao}
+
+\begin{obs}
+  Dado um $n$-ágono regular, denotaremos por $r$ a rotação no sentido anti-horário com ângulo de $2\pi/n$ e por $s$ a reflexão em torno do eixo de simetria.
+\end{obs}
+
+\begin{exemplo}[Triângulo]
+  O grupo diedral do triângulo ($n = 3$) é dado por:
+  \begin{equation}
+    D_6 = \{\id, r, r^2, s, sr, sr^2\} = \{r, s : r^3 = \id, s^2 = \id, rsr = s\}.
+  \end{equation}
+\begin{center}
+  $\begin{matrix}
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [red]     (0, 0)     circle (2pt);
+      \fill [blue]    (1, 0)     circle (2pt);
+      \fill [magenta] (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} &
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [magenta] (0, 0)     circle (2pt);
+      \fill [red]     (1, 0)     circle (2pt);
+      \fill [blue]    (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} &
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [blue]    (0, 0)     circle (2pt);
+      \fill [magenta] (1, 0)     circle (2pt);
+      \fill [red]     (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} &
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [blue]    (0, 0)     circle (2pt);
+      \fill [red]     (1, 0)     circle (2pt);
+      \fill [magenta] (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} &
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [red]     (0, 0)     circle (2pt);
+      \fill [magenta] (1, 0)     circle (2pt);
+      \fill [blue]    (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} &
+    \begin{tikzpicture}
+      \draw (0, 0) -- (1, 0) -- (0.5, 0.8) -- cycle;
+      \fill [magenta] (0, 0)     circle (2pt);
+      \fill [blue]    (1, 0)     circle (2pt);
+      \fill [red]     (0.5, 0.8) circle (2pt);
+    \end{tikzpicture} \\
+    \id & r & r^2 & s & sr & sr^2
+  \end{matrix}$
+\end{center}
+\end{exemplo}
+
+\begin{exemplo}[Quadrado]
+  O grupo diedral do quadrado ($n = 4$) é dado por:
+  \begin{equation}
+    D_8 = \{\id, r, r^2, r^3, s, sr, sr^2, sr^3\} = \{r, s : r^4 = \id, s^2 = \id, rsr = s\}.
+  \end{equation}
+  \begin{center}
+    $\begin{matrix}
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [red]     (0, 0)     circle (2pt);
+        \fill [blue]    (0.8, 0)   circle (2pt);
+        \fill [cyan]    (0.8, 0.8) circle (2pt);
+        \fill [magenta] (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [magenta] (0, 0)     circle (2pt);
+        \fill [red]     (0.8, 0)   circle (2pt);
+        \fill [blue]    (0.8, 0.8) circle (2pt);
+        \fill [cyan]    (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [cyan]    (0, 0)     circle (2pt);
+        \fill [magenta] (0.8, 0)   circle (2pt);
+        \fill [red]     (0.8, 0.8) circle (2pt);
+        \fill [blue]    (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [blue]    (0, 0)     circle (2pt);
+        \fill [cyan]    (0.8, 0)   circle (2pt);
+        \fill [magenta] (0.8, 0.8) circle (2pt);
+        \fill [red]     (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [blue]    (0, 0)     circle (2pt);
+        \fill [red]     (0.8, 0)   circle (2pt);
+        \fill [magenta] (0.8, 0.8) circle (2pt);
+        \fill [cyan]    (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [red]     (0, 0)     circle (2pt);
+        \fill [magenta] (0.8, 0)   circle (2pt);
+        \fill [cyan]    (0.8, 0.8) circle (2pt);
+        \fill [blue]    (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [magenta] (0, 0)     circle (2pt);
+        \fill [cyan]    (0.8, 0)   circle (2pt);
+        \fill [blue]    (0.8, 0.8) circle (2pt);
+        \fill [red]     (0, 0.8)   circle (2pt);
+      \end{tikzpicture} &
+      \begin{tikzpicture}
+        \draw (0, 0) -- (0.8, 0) -- (0.8, 0.8) -- (0, 0.8) -- (0, 0) ;
+        \fill [cyan]    (0, 0)     circle (2pt);
+        \fill [blue]    (0.8, 0)   circle (2pt);
+        \fill [red]     (0.8, 0.8) circle (2pt);
+        \fill [magenta] (0, 0.8)   circle (2pt);
+      \end{tikzpicture} \\
+      \id & r & r^2 & r^3 & s & sr & sr^2 & sr^3
+    \end{matrix}$
+  \end{center}
+\end{exemplo}
+
+\begin{definicao}
+  \index{classe lateral}
+  Dados $H \leqslant G$ e $g \in G$, chamamos o conjunto
+  \begin{equation}
+    gH \ceq \{gh \in G : h \in H\}
+  \end{equation}
+  de \emph{classe lateral à esquerda de $H$} e o conjunto
+  \begin{equation}
+    Hg \ceq \{hg \in G : h \in H\}
+  \end{equation}
+  de \emph{classe lateral à direita de $H$}.
+  Denotaremos o conjunto de todas as classes laterais à esquerda de $H$ por $G/H$.
+\end{definicao}
+
+\begin{observacao}
+  Em geral, $gH \not\leqslant G$.
+\end{observacao}
+
+\begin{exemplo}
+  Se $G = (\br^2,+)$ e $H = \{(x,x) : x \in \br\}$, então a classe $(1,0)+H$, por exemplo, está representada na imagem a seguir.
+  \begin{center}
+    \begin{tikzpicture}
+      \draw[->]  (-2.5,0) -- (2.5,0) node[anchor=north west] {$x$};
+      \draw[->]  (0,-2.5) -- (0,2.5) node[anchor=south east] {$y$};
+      \draw[<->] (-2,-2) -- (1.5,1.5) node[anchor=south west] {$H$};
+      \draw[<->] (-1,-2) -- (2.5,1.5) node[anchor=south west] {$(1,0)+H$};
+      \draw (0,0) node[anchor=south east] {$0$};
+      \foreach \x in {-2,-1,1,2}
+      \draw (\x cm,1pt) -- (\x cm,-1pt) node[anchor=north] {$\x$};
+      \foreach \y in {-2,-1,1,2}
+      \draw (1pt,\y cm) -- (-1pt,\y cm) node[anchor=east] {$\y$};
+    \end{tikzpicture}
+  \end{center}
+\end{exemplo}
+
+\begin{exemplo}
+  Se $G = \bz$ e $H = 3\bz$, então as classes laterais de $H$ serão $3\bz$, $1 + 3\bz$ e $2 + 3\bz$.
+\end{exemplo}
+
+\tbf{teoremarema:} O conjunto $G/H$ é uma equipartição de $G$, ie:\\
+\tbf{1:} $G/H$ é uma partição de $G$;\\
+\tbf{2:} Todo elemento $gH \in G/H$, visto como conjunto, tem a mesma cardinalidade.\\
+\tit{Demonstração (1):} Queremos mostrar que $G = \bigcup_{g \in G} gH$. Note que como $H \leqslant G$, então $e \in H$, logo, para todo $x \in G$ temos que $x = xe \in xH \subset \bigcup_{g \in G} gH \Rightarrow x \in \bigcup_{g \in G} gH$. Agora dado $x \in \bigcup_{g \in G} gH$ temos que $x \in gH$ para algum $g \in G$, logo, $x = gh \in gH \subset G \Rightarrow x \in G$. Mostramos então a igualdade. Agora vamos mostrar que dados $x,y \in G$, $x \neq y$, temos que $xH \cap yH = \varnothing$. Suponha que não, então existe $z \in xH \cap yH$, logo, $z = xh_1$ e $z = yh_2$, mas então $xh_1 = yh_2 \Rightarrow x = yh_2h_1^{-1} \Rightarrow xH = (yh_2h_1^{-1})H = yH$. Absurdo, pois se $xH = yH$, então $x = y$.\\
+\tit{Demonstração (2):} Considere a função $\phi: H \to gH$ dada por $\phi(x) = gx$. Mostremos que $\phi$ é bijetora. Injetividade: Dados $x, y \in H$, $x \neq y$, temos que $\phi(x) = gx \neq gy = \phi(y)$, logo, mostramos a injetividade. Sobrejeção: Note que para todo $x \in gH$ temos que $x = gh$ para algum $h \in H$. Mas então $x = \phi(h)$, logo, $\phi$ é sobrejetora e assim mostramos o que queríamos.
+
+\tbf{Corolário (Lagrange):} Se $|G| < \infty$ e $H \leqslant G$, então $|H|$ divide $|G|$.\\
+\tit{Demonstração:} Note que $G$ pode ser escrito como $G = g_1H \cup \ldots \cup g_nH$, pois $G$ é finito. Como $g_iH \cap g_jH = \varnothing$ para todo $i,j$, então $|G| = |g_1H| + \ldots + |g_nH|$, mas $|g_iH| = |H|$ pelo item \tbf{2} do teoremarema anterior, logo, $|G| = n|H|$.\\
+
+\tbf{Algumas consequências do teoremarema de Lagrange:}\\
+\tbf{1:} Dado $g \in G$ temos que $o(g)$ divide $n$, onde $n$ é a ordem de $G$, e com isso temos que $g^n = e$;\\
+\tbf{2:} Se $n$ é primo, então $G$ é cíclico;\\
+\tbf{3:} Dado $(\mathbb{Z}_n,\cdot)$ (conjunto dos inversíveis de $\mathbb{Z}_n$ pelo produto), temos que $|(\mathbb{Z}_n,\cdot)| = \#\{k \in \mathbb{N} : 1 \leqslant k \leqslant n, mdc(n,k) = 1\}$.\\
+\tit{Demonstração:} Tome $a \in \mathbb{Z}_n$. Note que se existir $b \in \mathbb{Z}_n$ tal que $ab = 1$, então $ab - 1 = 0$, logo, $n$ divide $ab - 1$, ie, existe $m \in \mathbb Z$ tal que $mn = ab - 1$, mas então $ab - mn = 1$, ie, $mdc(a,n) = 1$. (A última passagem sai da Identidade de Bézout)\\
+\tbf{4:} Pequeno Fermat: Se $p$ é primo e $p$ não divide $n$, então $n^{p-1} \equiv 1$ mod $p$.\\
+\tit{Demonstração:} Como $p$ é primo, então $(\mathbb{Z}_p,\cdot) = \{1,\ldots,p-1\}$. Note que $\mathbb{Z}_p$ forma um grupo de ordem $p-1$, logo, dado $n \in \mathbb{Z}_p$, temos, por Lagrange, que $n^{p-1} = 1$, mas então $p$ divide $n^{p-1} - 1$ e temos o resultado.
+
+\tbf{Proposição:} Seja $G$ um grupo e $H \leqslant G$. Temos então que $E = \{gH : g \in G\}$ tem bijeção com $D = \{Hg : g \in G\}$, basta considerar $f : E \to D$ dada por $f(gH) = Hg^{-1}$.\\
+\tit{Demonstração:} Primeiramente vamos verificar que a função está bem definida, ie, não depende do representante de classe. Sejam $aH = bH$ dois representantes da mesma classe, precisamos mostrar que $f(aH) = f(bH)$. Ora, note que se $aH = bH$, então $b^{-1}aH = H$, e isso implica que $b^{-1}a \in H$. Mas se $b^{-1}a \in H$, então $H = Hb^{-1}a$, logo, $Ha^{-1} = Hb^{-1}$, como queríamos. Vamos agora mostrar que $f$ é injetora. Tome $xH, yH \in E$, $xH \neq yH$. Vamos mostrar que $f(xH) \neq f(yH)$. Suponha que $f(xH) = f(yH)$, então $Hx^{-1} = Hy^{-1}$, logo, $H = Hy^{-1}x$, mas isso vale se, e só se, $y^{-1}x \in H$. Mas se $y^{-1}x \in H$, então $y^{-1}xH = H$, e isso implica que $xH = yH$. Absurdo, logo, $Hx^{-1} \neq Hy^{-1}$. E por último note que para todo $Hg \in D$ existe $g^{-1}H \in E$ tal que $f(g^{-1}H) = Hg$, logo, temos que $f$ é bijetora.
+
+\begin{definicao}\index{subgrupo!índice}
+  Seja $G$ um grupo e $H \leqslant G$.
+  Chamamos a cardinalidade do conjunto das classes laterais de $H$ de \tbf{índice de $H$ em $G$} e denotamos tal número por $[G:H]$.
+\end{definicao}
+
+\tbf{exemplos:}\\
+\tbf{1:} Se $G$ tem ordem $n$, então $[G:H] = \frac{|G|}{|H|}$;\\
+\tbf{2:} Se $G = \mathbb{Z}$, $H = 3\mathbb{Z}$ e $[G:H] = 3$.\\
+
+\begin{definicao}\index{subgrupo!normal}
+  Dado um grupo $G$ e $H \leqslant G$, dizemos que $H$ é \tbf{normal} se para todo $g \in G$ valer uma das seguintes propriedades:
+  \begin{enumerate}
+    
+  \item $gH = Hg$.
+    
+  \item $gHg^{-1} = G$.
+    
+  \item $gHg^{-1} \subset H$.
+    
+  \end{enumerate}
+  Denotaremos que $H$ é um subgrupo normal de $G$ por $H \lhd G$.
+\end{definicao}
+
+\begin{proposicao}
+  As propriedades da definição anterior são equivalentes.
+\end{proposicao}
+
+\begin{proof}
+  \tit{Demonstração ($1 \Rightarrow 2$):} Se $gH = Hg$ para todo $g \in G$, então multiplicando por $g^{-1}$ pela direita temos que $gHg^{-1} = H$, como queríamos.\\
+  \tit{Demonstração ($2 \Rightarrow 3$):} Pela definição de igualdade de conjuntos temos que se vale 2, então $gHg^{-1} \subset H$, logo, 2 implica 3.\\
+  \tit{Demonstração ($3 \Rightarrow 1$):} Sabemos que $gHg^{-1} \subset H$ e queremos mostrar que $gH = Hg$. Vamos primeiramente mostrar que $gH \subset Hg$. Tome $x \in gH$, então $x = gh$ para algum $h \in H$. Note que se multiplicarmos $x = gh$ por $g^{-1}$ pela direita temos que $xg^{-1} = ghg^{-1} \in H$ pela hipótese de que $gHg^{-1} \subset H$, logo, existe $h' \in H$ tal que $h' = xg^{-1}$. Agora multiplicando $h' = xg^{-1}$ pela direita por $g$ temos que $h'g = x \in Hg$, como queríamos. O argumento pra mostrar que $Hg \subset gH$ é análogo, logo, temos o resultado.
+\end{proof}
+
+\tbf{exemplos:}\\
+\tbf{1:} $\{e\}$ e $G$ são sempre normais em $G$;\\
+\tbf{2:} Se $G$ é abeliano, então todo $H \leqslant G$ é normal;\\
+\tbf{3:} $A_3 \lhd S_3$.
+
+\tbf{Proposição:} Seja $\phi : G \to G'$ morfismo, então ker$\phi \lhd G$.\\
+\tit{Demonstração:} Precisamos apenas mostrar que $g$ker$\phi g^{-1} \subset$ ker$\phi$. Então tome $x \in g$ker$\phi g^{-1}$ e considere $\phi(x)$. Como $x \in g$ker$\phi g^{-1}$, então $x = gyg^{-1}$ para algum $y \in$ ker$\phi$, logo, $\phi(x) = \phi(gyg^{-1})$, mas $\phi(gyg^{-1}) = \phi(g)\phi(y)\phi(g^{-1}) = \phi(g)e_{G'}\phi(g^{-1}) = \phi(g)\phi(g^{-1}) = e_H$, como queríamos.
+
+\tbf{Corolário:} $A_n \lhd S_n$ para todo $n \geq 2$.\\
+\tit{Demonstração:} Considere o morfismo $\phi : S_n \to (\{-1,1\},\cdot)$, onde $\phi(\sigma) = 1$, se $\sigma$ é par; e $\phi(\sigma) = -1$, se $\sigma$ for ímpar. Note que ker$\phi = A_n$, logo, $A_n \lhd S_n$.
+
+\tbf{Proposição:} Seja $(G,*)$ um grupo e $H \lhd G$, então $(G/H,\cdot)$ onde $(aH)\cdot(bH) = (a*b)H$ é grupo (tal grupo é chamado de grupo quociente de $G$ por $H$).\\
+\tit{Demonstração:} Primeiramente vamos mostrar que a operação está bem definida, ie, não depende do representante de classe. Sejam $a_1H,a_2H$ dois representantes da mesma classe e $b_1H,b_2H$ dois representantes de uma outra classe. Vamos mostrar que $(a_1H)\cdot(b_1H) = (a_2H)\cdot(b_2H)$. A princípio sabemos que $a_1H = a_2H$, logo, existe $h \in H$ tal que $a_1 = a_2h$. Sabemos também que $b_1H = b_2H$, e pelo mesmo motivo existe $h' \in H$ tal que $b_1 = b_2h'$. Note então que $(a_1H)\cdot(b_1H) = (a_1b_1)H = (a_2hb_2h')H = (a_2hb_2)H \overset{H \lhd G}{=} (a_2h)H(b_2) = a_2Hb_2 \overset{H \lhd G}{=} (a_2b_2)H = (a_2H)\cdot(b_2H)$, como queríamos, então a operação está bem definida. Agora falta mostrar que é grupo. A associatividade é herdada de $G$. Existe um neutro $e = eH$, pois para todo $g \in G$ temos que $(gH)\cdot(eH) = (ge)H = gH$. E para todo $g \in G$ existe um inverso dado por $g^{-1}H$, pois $(gH)\cdot(g^{-1}H) = (gg^{-1})H$ = $eH$, como queríamos, então mostramos que de fato temos um grupo.
+
+\tbf{exemplos:}\\
+\tbf{1:} $G$ um grupo qualquer e $H = \{e\}$. Então temos que $(G/H,\cdot) \simeq G$;\\
+\tbf{2:} $G$ um grupo qualquer e $H = G$. Então temos que $(G/H,\cdot) \simeq \{e\}$;\\
+\tbf{3:} $G = S_3$ e $H = A_3$. Note que $|S_3|/|A_3| = 6/3 = 2$, logo, $S_3/A_3 = \{A_3,(1\;2)A_2\} \simeq \mathbb{Z}_2$;\\
+\tbf{4:} $G = \mathbb{Z}$ e $H = n\mathbb{Z}$. Temos então que $G/H = \{n\mathbb{Z},1+n\mathbb{Z},\ldots,(n-1)+n\mathbb{Z}\} \simeq \mathbb{Z}_n$;\\
+\tbf{5:} $G = GL_n(\mathbb{R})$ e $H = SL_n(\mathbb{R})$. Temos que $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \simeq \mathbb{R}$.
+
+\tbf{1º teoremarema do Isomorfismo:} Seja $\phi : G \to G'$ morfismo, então $G/$ker$\phi \simeq$ Im$\phi$.\\
+\tit{Demonstração:} Considere o morfismo $\phi : G/$ker$\phi \to$ Im$\phi$ dado por $\phi(g$ker$\phi) = \phi(g)$. Vamos mostrar que:\\
+\tbf{a)} Está bem definido:
+Tome $g_1$ker$\phi = g_2$ker$\phi$, então $g_1 = g_2\lambda$, onde $\lambda \in$ ker$\phi$. Precisamos mostrar que $\phi(g_1$ker$\phi) = \phi(g_2$ker$\phi)$, ie, $\phi(g_1) = \phi(g_2)$. Mas note que $\phi(g_1) = \phi(g_1$ker$\phi) = \phi(g_2\lambda$ker$\phi) = \phi(g_2\lambda) = \phi(g_2)\phi(\lambda) = \phi(g_2)e = \phi(g_2)$, então está bem definido.\\
+\tbf{b)} É de fato morfismo:
+$\phi(g$ker$\phi h$ker$\phi) = \phi(gh$ker$\phi) = \phi(gh) = \phi(g)\phi(h) = \phi(g$ker$\phi)\phi(h$ker$\phi)$, logo, é morfismo.\\
+\tbf{c)} É sobrejetor:
+Dado $\phi(g) \in$ Im$\phi$ temos que existe $g \in G$ tal que $\phi(g) \in$ Im$\phi$, logo, considere $g$ker$\phi$. Temos que por definição $\phi(g$ker$\phi) = \phi(g)$, então $\phi$ é sobrejetor.\\
+\tbf{d)} É injetor:
+Vamos mostrar que ker$\phi$ é trivial, ie, ker$\phi =$ ker$\phi$. Note que se $\phi(g$ker$\phi) = e$, então $\phi(g) = e$, logo, $g \in$ ker$\phi$, mas se $g \in$ ker$\phi$, então $g$ker$\phi =$ ker$\phi$, e fica assim provado que ker$\phi$ é trivial.
+E com isso concluímos a demonstração.
+
+\tbf{exemplos:}\\
+\tbf{1:} $\phi: \mathbb{Z} \to \mathbb{Z}_3$ dado por $\phi(n) = n$ mod 3. Note que ker$\phi = 3\mathbb{Z}$, logo, $\mathbb{Z}/3\mathbb{Z} \simeq \mathbb{Z}_3$;\\
+\tbf{2:} $\phi: GL_n(\mathbb{R}) \to \mathbb{R}^*$ dado por $\phi(M) =$ det$M$. Note que ker$\phi = SL_n(\mathbb{R})$, logo, $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \simeq \mathbb{R}$;\\
+\tbf{3:} Seja $\phi: S_3 \to G$ morfismo, então só existem 3 possíveis imagens de $\phi$. Note que ker$\phi \lhd S_3$, logo, ou ker$\phi = S_3$, e aí temos que Im$\phi = \{e\}$. Ou temos que ker$\phi = A_3$, e aí temos que Im$\phi = \mathbb{Z}_2$. Ou ainda ker$\phi = \{e\}$, e aí temos que Im$\phi = S_3$.
+
+\tbf{teoremarema da Correspondência:} Seja $G$ um grupo e $H \lhd G$. Temos então que o mapa $\pi: G \to G/H$ (morfismo projeção) dado por $\pi(g) = gH$ é um morfismo sobrejetor. E, além disso, temos:\\
+\tbf{a)} ker($\pi) = H$;\\
+\tbf{b)} $\pi$ induz uma bijeção entre os conjuntos $A = \{S \leqslant G : H \subset S\}$ e $B = \{I \leqslant G/H\}$ da seguinte forma: $\pi(K) = K/H$;\\
+\tbf{c)} Se $K \leqslant G$ tal que $H \subset K$, então $K \lhd G$ se, e só se, $K/H \lhd G/H$.\\
+\tit{Demonstração:} Primeiro vamos mostrar que $\pi$ é morfismo. Note que dados $x,y \in G$ nós temos que $\pi(xy) = (xy)H = (xH)(yH) = \pi(x)\pi(y)$, então é morfismo.\\
+\tit{Demonstração de a:} ker($\pi) = H$. (ker($\pi) \subset H$): Tome $x \in$ ker($\pi)$, então $\pi(x) = xH = H$ e essa última igualdade implica que $x \in H$. ($H \subset$ ker$(\pi)$): Tome $x \in H$, então como $H$ é a identidade de $\frac{G}{H}$, temos que $\pi(x) = xH \overset{x \in H}{=} H$, logo, $x \in$ ker$(\pi)$.\\
+\tit{Demonstração de b:} Tome $S_1,S_2 \in A$. Suponha $S_1/H = S_2/H$, então vamos mostrar que $S_1 = S_2$. Note que $S_1 \subset S_2$, pois dado $s \in S_1$ nós temos que $\pi(s) = sH \in S_1/H = S_2/H$, ou seja, existe $y \in S_2$ tal que $sH = yH$, mas então $s = yh$ para algum $h \in H \subset S_2$, logo, $s = yh \in S_2$. E analogamente provamos que $S_2 \subset S_1$, logo, demonstramos a injetividade. Vamos agora mostrar a sobrejeção. Tome $L \leqslant G/H$. Como $L$ é subgrupo, então a identidade de $G/H$ está em $L$, ie, $H \in L$. Como nós sabemos que imagem inversa de subgrupo é subgrupo, então $\pi^{-1}(L) \leqslant G$ e $H =$ ker$(\pi) \subset \pi^{-1}(L)$. Mas agora note que $\pi(\pi^{-1}(L)) = L$, logo, temos a sobrejeção.\\
+\tit{Demonstração de c:} Observe primeiro que para todo $g \in G$ temos que $(gH)(K/H)(gH)^{-1} = (gH)(K/H)(g^{-1}H) = \{(gH)(kH)(g^{-1}H) : k \in K\} = \{(gkg^{-1})H : k \in K\} = (gKg^{-1})/H$. Agora vamos mostrar que $K \lhd G$ implica $K/H \lhd G/H$. Note que se $K \lhd G$, então $gKg^{-1} = K$ para todo $g \in G$, logo, $(gKg^{-1})/H = K/H$, e pela observação acima concluímos que $K/H \lhd G/H$. Agora mostremos que $K/H \lhd G/H$ implica $K \lhd G$. Prova: Se $K/H \lhd G/H$, então $(gH)(K/H)(gH)^{-1} = K/H$ para todo $g \in G$, logo, $(gKg^{-1})/H = K/H$. Mas como $H \subset K$, então $gHg^{-1} \subset gKg^{-1}$, logo, isso implica que $H \subset gKg^{-1}$ pela normalidade de $H$. (Dúvida nessa passagem)
+
+\tbf{exemplo:} $G = \mathbb{Z}$ e $H = 6\mathbb{Z}$. Quais são os subgrupos de $G/H$? Sabemos que os subgrupos de $\mathbb{Z}$ que contém $H = 6\mathbb{Z}$ são: $\mathbb{Z}$, $2\mathbb{Z}$, $3\mathbb{Z}$ e $6\mathbb{Z}$, logo, os subgrupos de $G/H$ serão: $\mathbb{Z}/6\mathbb{Z}$, $2\mathbb{Z}/6\mathbb{Z}$, $3\mathbb{Z}/\mathbb{Z}$ e $6\mathbb{Z}/6\mathbb{Z}$.\\
+
+\begin{definicao}\index{subgrupo!produto}
+  Dados $H,K \leqslant G$, definimos o \tbf{produto de $H$ e $K$} como sendo o conjunto $HK \ceq \{hk \in G : h \in H, \; k \in K\}$.
+\end{definicao}
+
+\tbf{Observações:} $H \cdot K$ nem sempre é subgrupo e $H\cdot K \subset \langle H \cup K \rangle$.
+
+\tbf{Proposição:} $HK \leqslant G$ se, e só se, $HK = KH$.\\
+\tit{Demonstração (ida):} Seja $HK \leqslant G$. Vamos mostrar que $HK = KH$: Tome $hk \in HK$, então como $HK \leqslant G$, temos que $(hk)^{-1} \in HK$, ie, $k^{-1}h^{-1} \in HK$, mas note que se $k^{-1}h^{-1} \in HK$, então $k \in H$ e $h \in K$, logo, $hk \in KH$. Agora tome $kh \in KH$ e considere $(kh)^{-1} = h^{-1}k^{-1} \in HK$. Como $HK \leqslant G$ e $(kh)^{-1} \in HK$, então $[(kh)^{-1}]^{-1} = kh \in HK$, como queríamos.\\
+\tit{Demonstração (volta):} Note que $e \in HK$, logo, $HK \neq \varnothing$. Agora dados $h_1k_1,h_2k_2 \in HK$, temos que $h_1k_1h_2k_2 \overset{(KH = HK)}{=} h_1h_2'k_1'k_2 \in HK$, como queríamos. E dado $h_1k_1 \in HK$, temos que $(h_1k_1)^{-1} = k_1^{-1}h_1^{-1} \in KH = HK$, como queríamos, logo, é subgrupo.
+
+\tbf{lema:} Dado $G$ grupo e $H,K \leqslant G$, temos que se $K \lhd G$, então \tbf{1:} $HK \leqslant G$ e \tbf{2:} $K \cap H \lhd H$.\\
+\tit{Demonstração de 1:} Note que $HK \neq \varnothing$, pois $e \in HK$. Agora dados $h_1k_1,h_2k_2 \in HK$, então $h_1k_1h_2k_2 \overset{K \lhd G}{=} h_1h_2k_1'k_2 \in HK$. E por último dado $h_1k_1 \in HK$, temos que $(h_1k_1)^{-1} = k_1^{-1}h_1^{-1} \overset{K \lhd G}{=} h_1^{-1}k' \in HK$, como queríamos.\\
+\tit{Demonstração de 2:} Queremos mostrar que para todo $h \in H$ vale: $h(K \cap H)h^{-1} \subset K \cap H$. Note que dado $hxh^{-1} \in h(K \cap H)h^{-1}$, temos que $x \in K$ e $x \in H$, logo, usando que $x \in H$ e $H$ é subgrupo, temos que $hxh^{-1} \in H$, e usando que $x \in K$ e $K \lhd G$, temos que $hxh^{-1} \in K$, logo, $hxh^{-1} \in K \cap H$, como queríamos.
+
+\tbf{2º teoremarema do Isomorfismo:} Dados $H,K \leqslant G$, se $K \lhd G$, então $\frac{HK}{K} \simeq \frac{H}{K \cap H}$.\\
+\tit{Demonstração:} Considere o seguinte morfismo: $\phi : H \to \frac{HK}{K}$ dado por $\phi(h) = hK$. Vamos mostrar que de fato é morfismo e que ker$\phi = K \cap H$. Prova de que é morfismo: Dados $x,y \in H$, temos que $\phi(xy) = xyK \overset{K \lhd G}{=} xKy \overset{*}{=} xKyK = \phi(x)\phi(y)$. Demonstração de $(*)$: Tome $xky \in xKy$, então note que $xky = xkye \in xKyK$, logo, $xKy \subset xKyK$. Agora dado $xkyk' \in xKyK$, temos que pela normalidade $xkyk' = xkk''y \in xKy$, logo, provamos a igualdade e mostramos que de fato é morfismo. Agora mostremos que ker$\phi = K \cap H$: Tome $x \in$ ker$\phi \subset H$, então $\phi(x) = xK = K$, mas note que isso acontece se, e só se, $x \in K$, logo, $x \in H \cap K$. Agora tome $x \in K \cap H$, temos que $\phi(x) = xK$, e como $x \in K$, então $xK = K$, logo, $x \in$ ker$\phi$, como queríamos. Fica assim provado o segundo teoremarema.
+
+\begin{teorema}[Terceiro teoremarema do Isomorfismo]
+  Dados $H,K \lhd G$, se $H \leqslant K$, então $\frac{G/H}{K/H} \cong \frac{G}{K}$.
+\end{teorema}
+
+\begin{proof}
+  Considere o morfismo $\phi:G/H \to G/K$ dado por $\phi(gH) = gK$.
+  Vamos mostrar que tal morfismo está bem definido.
+  Primeiro note que, se $x,y \in gH$, então $x = gh$ e $y = gh'$.
+  Logo, $xh^{-1} = g$ e, portanto, $y = xh^{-1}h'$.
+  Assim, temos que $y \in xH$.
+  Agora note que $yK = \phi(yH) = \phi(xh^{-1}h'H) \overset{H \leqslant K}{=} \phi(xH) = xK$.
+  Logo, temos que $\phi$ está bem definido.
+  Vamos agora mostrar que de fato é morfismo.
+  Note que $\phi(xHyH) \overset{H \lhd G}{=} \phi(xyH) = xyK \overset{K \lhd G}{=} xKy = xKyK = \phi(xH)\phi(yH)$.
+  Logo, $\phi$ é morfismo.
+  Finalmente, mostremos que $\ker(\phi) = K/H$.
+  Dado $xH \in \ker(\phi)$, temos que $\phi(xH) = xK = K$.
+  Logo, $x \in K$ e com isso temos que $xH \in K/H$.
+  Agora dado $kH \in K/H$, temos que $\phi(kH) = kK = K$, ie, $kH \in \ker(\phi)$, como queríamos.
+  Segue então o resultado, basta usar o 1º teoremarema do Isomorfismo.
+\end{proof}
+
+\begin{definicao}\index{ação}
+  Sejam $(G,\cdot)$ um grupo e $X$ um conjunto qualquer não vazio.
+  Dizemos que $G$ \tbf{age (à esquerda) em $X$} se existir uma função $a:G \x X \to X$ que satisfaz $a(e,x) = x$ e $a(gh,x) = a(g,a(h,x))$ para quaisquer $g,h \in G$ e $x \in X$.
+  Chamamos a função $a$ de \tbf{ação (de $G$ em $X$)}.
+\end{definicao}
+
+\begin{observacao}
+  Usualmente denotaremos $a(g,x)$ apenas por $gx$.
+\end{observacao}
+
+\tbf{Observação:} Cada elemento $g \in G$ induz uma bijeção em $X$ dada por $\pi_g : X \to X$ satisfazendo \tbf{(1):} $\pi_e = id$ e \tbf{(2):} $\pi_{g_1} \circ \pi_{g_2} = \pi_{g_1*g_2}$.
+
+\tbf{exemplos:}\\
+\tbf{1:} $G = S_n$ e $X = \mathbb{R}[x_1, \ldots, x_n]$. Considere a seguinte ação: Dado $\sigma \in S_n$ e $f(x_1,\ldots,x_n) \in \mathbb{R}[x_1,\ldots,x_n]$, então $(\sigma f)(x_1,\ldots,x_n) = f(x_{\sigma(1)},\ldots,x_{\sigma{n}})$;\\
+\tbf{2:} $X,G = G$. Considere a ação onde fixado $g \in G$, então $gx = g*x$, ie, para cada $g \in G$ fixado temos que a ação será $\pi_g : G \to G$ onde $\pi_g(x) = g*x$.\\
+\tbf{3:} $G$ um grupo qualquer e $X = H$, onde $H \lhd G$. Considere a ação $\phi : G \x H \to H$ dada por $\phi((g,h)) = ghg^{-1}$.
+
+\tbf{Proposição:} Uma ação de $G$ em $X$ induz uma relação de equivalência em $X$ dada por: Tomando $x,y \in X$, dizemos que $x \sim y$ se, e só se, existe $g \in G$ tal que $y = gx$. Vamos mostrar que de fato é uma relação de equivalência: Note que $x \sim x$, pois existe $e \in G$ tal que $x = ex$. Note também que se $x \sim y$, então existe $g \in G$ tal que $y = gx$ e portanto existe $g^{-1} \in G$ tal que $x = g^{-1}y$, ie, $y \sim x$. E por último temos que se $x \sim y$ e $y \sim z$, então $x \sim z$. Prova: Se $x \sim y$, então $y = gx$, e se $y \sim z$, então $z = g'y = g'gx$, ie, existe $gg' \in G$ tal que $z = gg'x$, logo, $x \sim z$.
+
+\begin{definicao}\index{órbita}
+  Dada uma ação de $G$ em $X$ e $x \in X$, definimos a \tbf{órbita de $x$} como sendo o conjunto $\orb(x) \ceq \{gx \in X : g \in G\}$.
+\end{definicao}
+
+\begin{definicao}\index{estabilizador}
+  Dada uma ação de $G$ em $X$ e $x \in X$, definimos o \tbf{estabilizador de $x$} como sendo o conjunto $\stab(x) \ceq \{g \in G : gx = x\}$.
+\end{definicao}
+
+\begin{proposicao}
+  $\stab(x) \leqslant G$.
+\end{proposicao}
+
+\begin{proof}
+  Dados $g,h \in \stab(x)$, queremos mostrar que $gh$ e $g^{-1}$ estão em $\stab(x)$.
+  Que $gh \in \stab(x)$ é fácil ver, pois $ghx = gx = x$.
+  Para obter a primeira igualdade usamos que $h \in \stab(x)$ e para obter a segunda usamos que $g \in \stab(x)$.
+  Agora para ver que $g^{-1} \in \stab(x)$, note que, como $gx = x$, então multiplicando por $g^{-1}$ dos dois lados obtemos que $x = g^{-1}x$.
+  Mas era exatamente o que queríamos, então segue o resultado.
+\end{proof}
+
+\begin{proposicao}
+  Se $x,y \in X$ estão na mesma órbita, então $\stab(x)$ e $\stab(y)$ são conjugados, ie, se $y = hx$ para algum $h \in G$, então $\stab(y) = h\stab(x)h^{-1}$.
+\end{proposicao}
+
+\begin{proof}
+  Note que $g \in \stab(y)$ se, e só se, $gy = y$.
+  No entanto, como $y = hx$ por hipótese, temos que $ghx = hx$.
+  Multiplicando por $h^{-1}$ dos dois lados, segue que $h^{-1}ghx = x$.
+  Ou seja, $h^{-1}gh \in \stab(x)$ e mostramos que $\stab(y) \subset h\stab(x)h^{-1}$.
+
+  Por outro lado, tomando $hgh^{-1} \in h\stab(x)h^{-1}$, temos que $hgh^{-1} \in \stab(y)$ pois, usando o fato de que $g \in \stab(x)$ e $y = hx$, $hgh^{-1}y = hgh^{-1}hx = hgx = hx = y$, como queríamos.
+  Segue a outra inclusão e, portanto, a igualdade.
+\end{proof}
+
+\begin{proposicao}
+  Dada uma ação de $G$ em $X$ e $x \in X$, temos que $[G:\stab(x)] = |\orb(x)|$.
+\end{proposicao}
+
+\begin{proof}
+  Vamos mostrar que a função $f:G/\stab(x) \to \orb(x)$ dada por $f(g\stab(x)) = gx$ é bijetora.
+  Primeiro mostremos que tal função está bem definida.
+  Dados $g_1\stab(x) = g_2\stab(x)$, precisamos verificar que $f(g_1\stab(x)) = f(g_2\stab(x))$.
+  Note que, como $e \in \stab(x)$, de $g_1\stab(x) = g_2\stab(x)$ temos que $g_1e = g_2h$ para algum $h \in \stab(x)$.
+  Então $g_1x = f(g_1\stab(x)) = f(g_2h\stab(x)) = \overset{h \in \stab(x)}{=} f(g_2\stab(x)) = g_2x$, como queríamos.
+  Agora vamos mostrar que $f$ é injetora.
+  Tome $a\stab(x)$ e $b\stab(x)$ em $G/\stab(x)$ distintos.
+  Então $f(a\stab(x)) = ax \neq bx = f(b\stab(x))$, pois, caso contrário, $b^{-1}ax = x$ e com isso teríamos que $b^{-1}a \in \stab(x)$.
+  Mas se $b^{-1}a \in \stab(x)$, então $bb^{-1}a = a \in b\stab(x)$.
+  Contradição, pois $a \notin b\stab(x)$.
+  Logo, temos a injetividade.
+  Agora a sobrejeção segue da construção da função, pois dado $gx \in \orb(x)$, $f(g\stab(x)) = gx$, como queríamos.
+\end{proof}
+
+\begin{corolario}
+  $|X| = \sum_{x \in A} [G:\stab(x)]$, onde $A$ é um subconjunto de $X$ formado por um representante de cada órbita (fiquei com preguiça de provar, e daqui pra frente sempre que usarmos essa equação, $A$ representará este mesmo subconjunto).
+\end{corolario}
+
+\begin{proof}
+  FAZER
+\end{proof}
+
+\begin{definicao}\index{grupo!$p$-grupo}
+  Dado um número primo $p$ e um grupo finito $G$, chamamos tal grupo de \tbf{$p$-grupo} se $|G| = p^n$ para algum $n \geq 1$.
+\end{definicao}
+
+\begin{corolario}
+  Seja $G$ um $p$-grupo e $X$ um conjunto finito em que $G$ age.
+  Se $p$ não divide $|X|$, então $X$ tem um ponto fixo.
+\end{corolario}
+
+\begin{proof}
+  Queremos mostrar que existe $x \in X$ tal que $gx = x$ para todo $g \in G$, ie, que $\stab(x) = G$.
+  Como $\stab(x) \leqslant G$, então $|\stab(x)| = p^k$ para algum $k \leqslant n$.
+  Se $k = n$, acabou, caso contrário temos que $[G:\stab(x)] = p^{n-k}$.
+  Mas então, como $|X| = \sum_{x \in A} [G:\stab(x)] = p^{k_1} + p^{k_2} + \ldots + p^{k_r}$, temos que $|X|$ é divisível por $p$.
+  Contradição.
+  Logo, temos que $[G:\stab(x)] = 1$ para algum $x \in X$ e portanto o resultado segue.
+\end{proof}
+
+\begin{definicao}\index{ação!fiel}\index{ação!efetiva}
+  Dizemos que uma ação é \tbf{fiel} ou \tbf{efetiva} se $\ker{\phi} = \{e\}$, sendo $\phi:G \to S_X$ \textcolor{red}{Ver quem é $\phi$}.
+\end{definicao}
+
+\begin{proposicao}
+  Se $G$ é um $p$-grupo e $X^p$ é o conjunto dos pontos fixos da ação de $G$ em $X$, então $|X| \equiv_p |X^p|$.
+\end{proposicao}
+
+\begin{proof}
+  Note que, como $|X| = \sum_{x \in A} [G:\stab(x)]$, então $|X| = p^{k_1} + p^{k_2} + \ldots + p^{k_n}$.
+  Logo, com essa decomposição de $|X|$ concluímos que se a ação não tiver ponto fixo, então $|X|$ é divisível por $p$ e $|X^P| = 0$.
+  Logo, temos o resultado.
+
+  Se a ação tiver $r$ pontos fixos, então teremos $x_1,\ldots,x_r \in X$ tais que $[G:\stab(x_i)] = 1$ para todo $i \in \{1,\ldots,r\}$.
+  Mas note que todos os outros elementos da decomposição de $|X|$ são divisíveis por $p$.
+  Assim, se $r < p$, então dividindo $|X| = p^{k_1} + p^{k_2} + \ldots + r$ por $p$ teremos resto $r$ e se dividirmos $r$ por $p$ também teremos resto $r$.
+  Logo, temos o resultado.
+  Se $r > p$, então $r = pq + s$ e, como a decomposição de $X$ é a mesma, teremos que o resto da divisão de $|X|$ por $p$ será $s$, assim como o resto da divisão de $r$ por $p$.
+  Temos novamente o resultado.
+\end{proof}
+
+\begin{definicao}\index{ação!transitiva}
+  Dizemos que uma ação de $G$ em $X$ é \tbf{transitiva} se tal ação possuir uma única órbita.
+  Ou seja, se para quaisquer $x,y \in X$ existir $g \in G$ tal que $y = gx$.
+\end{definicao}
+
+\begin{observacao}
+  No caso em que $G$ e $X$ são finitos, temos que, se $G$ age transitivamente em $X$, então $|X|$ divide $|G|$.
+
+  De fato, fixado $x \in X$, como $|X| = [G:\stab(x)]$, então $|X| = \frac{|G|}{|\stab(x)|}$.
+  Logo, $|X||\stab(x)| = |G|$, como queríamos.
+\end{observacao}
+
+\tbf{Proposição:} Seja $G$ um grupo finito, ie, $G = \{g_1,\ldots,g_n\}$ e $H \leqslant G$, então se $|G|$ não divide $[G : H]!$, temos que $G$ tem um subgrupo normal não trivial contido em $H$.\\
+\tit{Demonstração:} Considere a ação $\phi : G \to$ Sym($\frac{G}{H}$) dada por $\phi(g) = \pi_g$, onde $\pi_g : \frac{G}{H} \to \frac{G}{H}$ é dada por $\pi_g(g_iH) = gg_iH$. Note que de fato temos uma ação, pois $\phi(e) = \pi_e = egH = gH$ para todo $g \in H$, e dados $x,y \in G$, temos que $\phi(xy) = \pi_{xy} = xygH = x\pi_y(gH) = \pi_x(\pi_x(gH))$, logo, respeita as propriedades de ação. Consideremos agora ker$\phi = \{g \in G : \pi_g = \pi_e\}$, ou seja, ker$\phi = \{g \in G : gg_iH = g_iH$ para todo $i = 1,\ldots,n\} = \{g \in G : g_i^{-1}gg_iH = H$ para todo $i = 1,\ldots,n\} = \{g \in G : g \in g_iHg_i^{-1}$ para todo $i = 1,\ldots,n\} = \bigcap_{i=1}^n g_iHg_i^{-1} \subset H$, pois dado $x \in \bigcap_{i=1}^n g_iHg_i^{-1}$, temos que $x \in eHe^{-1}$, logo, $x = h$ para algum $h \in H$ e portanto $x \in H$. Note que ker$\phi \neq \{e\}$, pois nesse caso teríamos que $|G|$ divide $[G:H]!$, o que contraria a hipótese, logo, como ker$\phi \lhd G$ e ker$\phi \leqslant H$, temos o nosso resultado. Prova de que ker$\phi \lhd G$: Queremos mostrar que $g$ker$\phi g^{-1} \subset$ ker$\phi$ para todo $g \in G$. Note que dado $gkg^{-1} \in g$ker$\phi g^{-1}$, temos que $\phi(gkg^{-1}) = \pi_{gkg^{-1}} \overset{*}{=} \pi_g \circ \pi_k \circ \pi_{g^{-1}} = \pi_g(\pi_k(\pi_{g^{-1}}(xH))) = \pi_g(\pi_k(g^{-1}xH)) \overset{k \in ker\phi}{=} \pi_g(g^{-1}xH) = gg^{-1}xH = xH$, logo, acabos de mostrar que $\pi_g \circ \pi_k \circ \pi_{g^{-1}}$ é a identidade, então está no ker$\phi$, como queríamos. (Em * usamos que $\phi$ é ação)
+
+\tbf{Proposição:} Seja $G$ um grupo finito de ordem $n$ e $p$ o menor primo que divide $n$. Temos então que todo subgrupo $H \leqslant G$ de índice $p$ é normal em $G$.\\
+\tit{Demonstração:} Seja $H$ um subgrupo de índice $p$, então $[G : H] = \frac{|G|}{|H|} = p$. Considere a mesma ação da proposição anterior, ie, $\phi : G \to$ Sym($G/H$) dada por $\phi(g) = \pi_g$. Note que na proposição anterior mostramos que ker$\phi \neq \{e\}$, pois se fosse, então como $G$/ker$\phi$ = Im$\phi$, teríamos que $n/1 = n = |$Im$\phi|$, mas Im$\phi \leqslant$ Sym($G/H$) e Sym($G/H$) = $\frac{|G|}{|H|}! = [G:H]!$, logo, isso contrariava a hipótese, portanto o kernel não podia ser trivial. Afirmação: o kernel desta ação também não pode ser trivial. Prova: Suponha que seja, então $n$ divide $p!$, mas note que pela fatoração de $n$ em primos temos que $n = p^{\alpha}p_1^{\beta}\ldots p_k^{\gamma}$, onde $p_i > p$ para todo $i = 1,\ldots,k$ (usamos a hipótese) e $\alpha, \beta, \gamma \in \mathbb{N}$. Note também que $p! = p \cdot (p-1)\ldots 2\cdot 1$, logo, se $n$ divide $p!$, então $p! = nq$ para algum $q \in \mathbb{Z}$, ou seja, $p\cdot (p-1)\ldots 2\cdot 1 = p^{\alpha}p_1^{\beta}\ldots p_k^{\gamma}q$. Contradição, pois note que no lado esquerdo da igualdade temos apenas números inteiros menores ou iguais a $p$ e do lado direito temos que $p_1,\ldots,p_k$ são maiores do que $p$, logo, esta igualdade não é válida se $n \neq p$, e com isso temos que o kernel do morfismo não é trivial, logo, pela proposição anterior temos que o kernel é um subgrupo normal de $H$. Vamos agora mostrar que na verdade ker$\phi = H$. Note que como $\frac{|G|}{|ker\phi|} = |$Im$\phi|$, então sendo $k = |$ker$\phi|$ e $i = |$Im$\phi|$, temos que $\frac{n}{k} = i$, mas como $i$ divide $p!$, então $i = (p-r)\cdot(p-s)\ldots(p-t)$. Agora note que como $k$ divide $n$ e $n = p^{\alpha}p_1^{\beta}\ldots p_k^{\gamma}$, então $k = p^{\alpha '}p_1^{\beta '}\ldots p_k^{\gamma '}$ (note que $\alpha ', \beta '$ etc podem ser 0), logo,  $\frac{n}{k} = i$ se, e só se, $k = p$, pois $p$ é o único fator que podemos ter em comum em ambos os lados, logo, se existir algum $p_i^{\sigma}$ na fatoração de $k$, temos que $p_i^{\sigma}$ não estará na decomposição de $i = (p-r)\ldots(p-t)$, pois $p-r,\ldots,p-t < p_i^{\sigma}$ para todo $\sigma \geq 1$, logo, como ker$\phi \subset H$ e $|$ker$\phi| = p$, então ker$\phi = H$, como queríamos.\\
+
+\begin{proposicao}
+  Dado um grupo finito $G$ e $H$ e $K$ subgrupos de $G$, temos que
+  \[|HK| = \frac{|H||K|}{|K \cap H|}.\]
+\end{proposicao}
+
+\begin{proof}
+  Considere a ação de $H \x K$ em $HK$ dada por $\phi:(H \x K) \x HK \to HK$, onde $\phi((h,k),x) = hxk^{-1}$.
+  Note que $e \in HK$.
+  Logo, considerando $\orb(e) = \{hek^{-1} : h \in H, k^{-1} \in K\} = \{hk^{-1} : h \in H, k^{-1} \in K\} = HK$, considerando $\stab(e) = \{(h,k) \in H \x K : hek^{-1} = e\} = \{(h,k) \in H \x K : h = k\} = \{(x,x) \in H \x K : x \in H \cap K\}$ e lembrando que $|\orb(x)| = [H \x K:\stab(e)]$, o resultado segue.
+\end{proof}
+
+\tbf{Ações Clássicas}\\
+\tbf{1:} $\phi : G \x G \to G$ dada por $\phi(g,h) = gh$;\\
+\tbf{2:} $\phi : G \x G \to G$ dada por $\phi(g,h) = ghg^{-1}$;\\
+\tbf{3:} $\phi : G \x X \to X$, onde $X = \{A \subset G : |A| = n\}$, dada por $\phi(g,A) = gA$;\\
+\tbf{3:} $\phi : G \x X \to X$, onde $X = \{A \subset G : |A| = n\}$, dada por $\phi(g,A) = gAg^{-1}$;\\
+\tbf{4:} $\phi : G \x \frac{G}{H} \to \frac{G}{H}$ dada por $\phi(g,aH) = (ga)H$;\\
+\tbf{5:} $\phi : G \x X \to X$, onde $X = \{aHa^{-1} : a \in G, H \leqslant G\}$, dada por $\phi(g,aHa^{-1}) = (ga)H(a^{-1}g^{-1})$;\\
+\tbf{6:} Nas ações anteriores, troque $G$ por $H$, onde $H \leqslant G$. Estas ações também são úteis.
+
+\tbf{Ideias Usuais:}\\
+Dada uma ação de $G$ em $X$, sempre olhar:\\
+\tbf{1:} $\phi : G \to Sym(X)$;\\
+\tbf{2:} $\orb(x)$ e $\stab(x)$ de certos $x \in X$ e usar que $|\orb(x)| = [G:\stab(x)]$;\\
+\tbf{3:} Pontos fixos;
+
+\tbf{exemplos:}\\
+\tbf{1:} Considere a ação $\phi : G \x X \to X$, onde $X = \{aHa^{-1} : a \in G, H \leqslant G\}$, dada por $\phi(g,aHa^{-1}) = gaHa^{-1}g^{-1}$.
+Note que $\orb(x) = \{gaHa^{-1}g^{-1} : g,a \in G\} = \{xHx^{-1} : x \in G\} = X$ e que $\stab(H) = \{g \in G : gHg^{-1} = H\} = N_G(H)$.
+Com isso temos que se $[G:N_G(H)] = 1$, então $H \lhd G$.\\
+\tbf{2:} Considere a ação $\phi : G \x G \to G$ dada por $\phi(g,x) = gxg^{-1}$.
+Temos que $\orb(x) = \{gxg^{-1} : g \in G\} = Cl(x)$ (Chamamos $Cl(x)$ de classe de conjugação de $x$).
+Temos também que $\stab(x) = \{g \in G : gxg^{-1} = x\} = \{g \in G : gx = xg\} = C(x)$ (Chamamos $C(x)$ de centralizador de $x$).
+
+\tbf{Observação:} Note que para qualquer ação temos que $|X| = \sum_{x \in A} [G:\stab(x)]$, logo, usando a ação por conjugação, temos a chamada equação de classe: Se $|G| < \infty$, então $|G| = |Z(G)| + \sum_{x \in A}^{x \notin Z(G)} [G : C(x)]$.
+
+\tbf{Aplicações:}\\
+\tbf{1:} Todo $p$-grupo tem centro não trivial. Mais precisamente, se $|G| = p^n$, então $p$ divide $|Z(G)|$.\\
+\tit{Demonstração:} Note que da equação de classes temos que $|G| = |Z(G)| + \sum_{x \in A}^{x \notin Z(G)} [G : C(x)]$, logo, se $|G| = p^n$, então $p^n = |Z(G)| + p^{k_1} + p^{k_2} + \ldots + p^{k_r}$, mas como $p^{k_i} \neq p^n$ para todo $i = 1, \ldots, r$, pois $|Z(G)| \geq 1$, então $p^{k_i} < p^n$ para todo $i = 1, \ldots, r$. Note que se $p^n = |Z(G)| + p^{k_1} + p^{k_2} + \ldots + p^{k_r}$, então $p^n - p^{k_1} - \ldots - p^{k_r} = |Z(G)|$, logo, como $k_i > 0$ para todo $i = 1, \ldots, r$, pois existem pelo menos dois elementos no centralizador de cada elemento de $G$ (identidade e o inverso), então podemos dividir ambos os lados da equação por $p$, e com isso temos que $p^{n-1} - p^{k_1-1} - \ldots - p^{k_r-1} = \frac{|Z(G)|}{p}$, onde o lado esquerdo da equação é um número inteiro, logo, o centro de $G$ é divisível por $p$.\\
+\tbf{2:} Se $|G| = p^2$, então $G$ é abeliano.\\
+\tit{Demonstração:} Se $|Z(G)| = p^2$, acabou, pois $|Z(G)| = |G|$ e com isso temos que $G$ é abeliano. Se $|Z(G)| = p$, então $|\frac{G}{Z(G)}| = p$, mas com isso temos que $\frac{G}{Z(G)}$ é cíclico e pelo exercício que caiu na prova isso implica que $G$ é abeliano.
+
+\tbf{exemplos:}\\
+\tbf{1:} $G = S_3$. Os centralizadores são: $C(e) = \{e\}$; $C(1 \; 2) = \{e, (1 \; 2)\}$; $C(1 \; 3) = \{e, (1 \; 3)\}$; $C(2 \; 3) = \{e, (2 \; 3)\}$; $C(1 \; 2 \; 3) = A_3$; $C(1 \; 3 \; 2) = A_3$. As classes de conjugação são: $Cl(1 \; 2) = Cl(1 \; 3) = Cl(2 \; 3) = \{(1 \; 2), (1 \; 3), (2 \; 3)\}$, $Cl(1 \; 2 \; 3) = Cl(1 \; 3 \;2) = \{(1 \; 2 \; 3), (1 \; 3 \; 2)\}$ e $Cl(e) = \{e\}$. Usando então $|G| = |Z(G)| + \sum_{x \in A}^{x \notin Z(G)} [G:\stab(x)]$, temos que $|G| = 1 + 2 + 3 = 6$.\\
+\tbf{2:} $D_{12} = \{1, r, r^2, \ldots, r^{5}, s, sr, \ldots, sr^{5}\} = \{r,s : r^6 = s^2 = 1, r^ksr^k = s\}$. As classes de conjugação são: $Cl(e) = \{e\}$; $Cl(r^m) = \{gr^mg^{-1} : g \in D_{12}\}$, logo, se $g = r^a$, então $r^ar^mr^{-a} = r^m$; se $g = sr^a$, então $sr^ar^mr^{-a}s = sr^ms$, mas $r^ms = sr^{-m}$, logo, $sr^ms = ssr^{-m} = r^{-m}$. Temos então que $Cl(r^m) = \{r^m, r^{-m}\}$. E com isso temos que $Cl(r) = \{r,r^5\} = Cl(r^5)$; $Cl(r^3) = \{r^3\}$ e $Cl(r^2) = \{r^2,r^4\} = Cl(r^4)$. Agora vamos calcular $Cl(sr^m) = \{g(sr^m)g^{-1} : g \in D_{12}\}$. Caso $g = sr^a$, temos $s(r^as)r^mr^{-a}s = r^{-a}r^mr^{-a}s = r^{m-2a}s = sr^{2a-m}$ Caso $g = r^a$, então $r^asr^mr^{-a} = sr^{-a}r^mr^{-a} = sr^{m-2a}$. Analisando a paridade de $m$ pra $D_{12}$, temos: $Cl(s) = Cl(sr^2) = Cl(sr^4) = \{s,sr^2,sr^4\}$ ($m$ par); $Cl(sr) = Cl(sr^3) = Cl(sr^5) = \{sr,sr^3,sr^5\}$ ($m$ ímpar). Com isso temos que $Z(D_{12}) = \{e,r^3\}$; $C(r) = \{1,r,\ldots,r^5\}$; $C(s) = \{e,s,r^3,sr^3\}$, e usando a equação de classe temos que $|D_12| = 2 + 2 + 2 + 3 + 3 = 12$.
+
+\tbf{lema de Burnside:} Seja $G$ um grupo finito agindo em um conjunto finito $X$. Se Fix$(g) = \{ x \in X : gx = x\}$, então o número de órbitas $n_o = \frac{1}{|G|}(\sum_{g \in G} |Fix(g)|)$.\\
+\tit{Demonstração:} Considere o seguinte conjunto $A = \{(g,x) \in G \x X : gx = x\}$. Note que fixando $g$ e variando $x \in X$, temos que $|A| = |$Fix$(g)|$ (apenas com $g$ fixado), logo, se variarmos todos os $x \in X$ para um $g \in G$ de cada vez, temos que $|A| = \sum_{g \in G}|$Fix$(g)|$.
+Agora note que, fixando $x \in X$ e variando $g \in G$, temos que $|A| = |\stab(x)|$ (apenas para $x$ fixado).
+Logo, se variarmos todos os $g \in G$ para um $x \in X$ de cada vez, temos que $|A| = \sum_{x \in X} |\stab(x)|$.
+Portanto, se igualarmos ambas as equações temos que $\sum_{g \in G}|$Fix$(g)| = \sum_{x \in X} |\stab(x)|$.
+Mas lembrando que $|\orb(x)| = [G:\stab(x)] = \frac{|G|}{|\stab(x)|}$, temos $\sum_{g \in G} |$Fix$(g)| = \sum_{x \in X} \frac{|G|}{|\orb(x)|}$.
+Dividindo ambos os lados por $|G|$, temos $\frac{1}{|G|}(\sum_{g \in G} |$Fix$(g)|) = \sum_{x \in X} \frac{1}{|\orb(x)|}$, mas note que $\sum_{x \in X} \frac{1}{|\orb(x)|} = n_o$, e com isso temos nosso resultado.
+Para ver que de fato $\sum_{x \in X} \frac{1}{|\orb(x)|} = n_o$, lembre-se que as órbitas particionam $X$ e note que se $\orb(x_1) = \{x_1, x_2, \ldots, x_n\}$, então a quantidade de elementos desta órbita é $n$, logo, quando somarmos $\frac{1}{|\orb(x_1)|} + \frac{1}{|\orb(x_2)|} + \ldots + \frac{1}{|\orb(x_n)|} = \frac{1}{n} + \frac{1}{n} + \ldots \frac{1}{n} = \frac{n}{n} = 1$, teremos que tal soma vai dar justamente a quantidade de órbitas que eles pertencem, que no caso é a mesma, ou seja, o resultado deu 1, como queríamos.
+Se somarmos $\frac{1}{|\orb(x)|}$ para todo $x \in X$, temos que eles vão dar exatamente o número de órbitas de $X$, que é o que queremos.\\
+
+\begin{definicao}\index{subgrupo!$p$-subgrupo}
+  $P \leqslant G$ é chamado de \tbf{$p$-subgrupo} se $|P| = p^m$ para algum $m \geq 1$.
+\end{definicao}
+
+\tbf{teoremarema (Cauchy):} Seja $G$ um grupo finito e seja $p$ um primo divisor de $|G|$. Temos então que $G$ tem um elemento de ordem $p$, e, portanto, um subgrupo de ordem $p$.\\
+\tit{Demonstração:} Considere o conjunto $X = \{(g_1,\ldots,g_p) : g_1 \cdot \ldots \cdot g_p = e\} \subset G \overset{p}{\x \ldots \x} G$. Note que $|X| = |G|^{p-1}$, pois escolhendo elementos arbitrários $g_1,\ldots,g_{p-1} \in G$, temos que existe um único $g_p \in G$ tal que $(g_1 \cdot \ldots \cdot g_{p-1}) \cdot g_p = e$, que é: $g_p = (g_1 \cdot \ldots \cdot g_{p-1})^{-1}$. Note que $p$ divide $|X|$, pois $p$ divide $|G|$. Agora considere a ação de $H = \mathbb{Z}/p\mathbb{Z}$ em $X$ dada por $\overset{-}{1}(g_1, \ldots, g_p) = (g_2, \ldots, g_p, g_1)$ (lembre-se que $H$ é cíclico, logo, só precisamos saber onde seu gerador vai, que no caso é o $\overset{-}{1}$). Note agora que $X^G = \{(g,\ldots,g) : g^p = e\}$ é o conjunto dos pontos fixos da ação, logo, como sabemos que $|X| \equiv |X^G|$ mod $p$ e $p$ divide $|X|$, então $0 \equiv |X^G|$ mod $p$, ie, $p$ divide $|X^G|$, agora como sabemos que $e \in X^G$, então $|X^G| \neq 0$ e portanto existe $g \in X^G$, $g \neq e$. Mas se existe $g \in X^G$, então acabou, pois $g^p = e$, logo, temos nosso resultado (note que na verdade $|X^G| \geq p$).\\
+
+\begin{definicao}\index{grupo!simples}
+  Um grupo $G$ é chamado de \tbf{simples} se $\{e\}$ e $G$ forem os únicos subgrupos normais de $G$.
+\end{definicao}
+
+\begin{definicao}\index{$p$-Sylow}
+  Sejam $G$ um grupo finito e $p$ um número primo divisor de $|G|$.
+  Note que podemos escrever $|G|$ como $p^nm$, sendo $m \in \bn$ tal que $p$ não divide $m$.
+  Nessas condições, dizemos que um subgrupo de $G$ é um \tbf{$p$-subgrupo de Sylow de $G$} ou apenas um \tbf{$p$-Sylow} se a ordem de tal subgrupo for $p^n$.
+\end{definicao}
+
+\tbf{teoremaremas (Sylow):}\\
+\tbf{1:} Seja $G$ um grupo finito e $p$ um primo que divide a ordem de $G$. Seja $|G| = p^nm$, onde $p$ não divide $m$. Então temos que $G$ tem um subgrupo de ordem $p^i$ para todo $i = 1, \ldots, n$.\\
+\tit{Demonstração:} Faremos tal demonstração por indução na ordem de $G$. Note que o primeiro inteiro que satisfaz as hipóteses é o 6, e tomando um grupo $G$ de ordem 6 temos que o resultado vale pelo teoremarema de Cauchy. Suponha que vale para $k = r-1$ e vamos mostrar que vale para $k = r$. Analisemos 2 casos: (1): $p$ divide $|Z(G)|$ e (2): $p$ não divide $|Z(G)|$. Se vale (1), então por Cauchy existe $a \in Z(G)$ tal que $o(a) = p$. Considere $H = \langle a \rangle$. Note que $H \lhd G$, pois $H$ é subgrupo do centro, e que $\frac{G}{H}$ é um grupo de ordem $p^{n-1}m$. Agora como $p^{n-1}m > |G|$, então o resultado vale para $\frac{G}{H}$, isto é, $\frac{G}{H}$ tem subgrupos de ordem $p^i$ para todo $i = 1, \ldots, n-1$. Sejam $\frac{K_i}{H}$ tais subgrupos de $\frac{G}{H}$. Note que pelo teoremarema da correspondência podemos assumir que $H \subset K_i$ para todo $i = 1, \ldots, n-1$, logo, como $|K_i| = |\frac{K_i}{H}|\cdot|H| = p^{i+1}$, então temos nosso resultado. Agora se vale (2), então considere a equação de classe: $|G| = |Z(G)| + \sum_{x \in A}^{x \notin Z(G)} [G : C(x)]$. Note que se $p$ divide $G$, mas $p$ não divide $Z(G)$, então $p$ não divide $[G : C(x)]$ para algum $x \notin Z(G)$, pois caso contrário, se $p$ divide $[G : C(x)]$ para todo $x \notin Z(G)$, então usando a equação temos que $p^nm = |Z(G)| + pk_1 + pk_2 + \ldots + pk_r \Rightarrow p^nm - pk_1 - \ldots pk_r = |Z(G)|$, mas o lado esquerdo é divisível por $p$, logo, $|Z(G)|$ é divísivel por $p$. Contradição. Tome então $C(x)$ tal que $p$ não divide $[G : C(x)]$ e seja $|C(x)| = k$. Note que se $p$ não divide $[G : C(x)]$, onde $[G : C(x)] = \frac{p^nm}{k}$, então $k = p^nt$, pois caso contrário $p$ dividiria $[G : C(x)]$, logo, como $|G| = [G : C(x)]|C(x)|$ e usando que $|G| = p^nm$ e que $1 < [G : C(x)]$ (pois $e \in Z(G)$), temos que $C(x) = p^nt < |G|$. Usando a hipótese de indução e lembrando que $C(x) \leqslant G$, temos que $C(x)$ tem subgrupo de ordem $p^i$ para todo $i = 1, \ldots, n$, e como todos os subgrupos de ordem $p^i$ são subgrupos de $G$, então temos o resultado.\\
+\tbf{2:} Se $P$ e $Q$ são $p$-Sylows, então são conjugados, ie, existe $g \in G$ tal que $P = gQg^{-1}$.\\
+\tit{Demonstração:} Considere a ação de $\phi : G \x \frac{G}{Q} \to \frac{G}{Q}$ dada por $\phi(g,aQ) = (ga)Q$. Note que $|\frac{G}{Q}| = \frac{p^nm}{p^n} = m$, logo, $p$ não divide $|\frac{G}{Q}|$, e com isso sabemos que a ação tem ponto fixo ($|\frac{G}{Q}| \equiv |\frac{G}{Q}^P|$ mod $p$). Chame-o de $bQ$. Se $bQ$ é ponto fixo, então $gbQ = bQ$ para todo $g \in P$, logo, $b^{-1}gbQ = Q$ para todo $g \in P$, mas se $b^{-1}gbQ = Q$, então $b^{-1}gb \in Q$ para todo $g \in P$, e com isso temos que $g \in bQb^{-1}$ para todo $g \in P$, ou seja, $P \leqslant bQb^{-1}$. Mas como ambos tem mesma cardinalidade, então $P = bQb^{-1}$, como queríamos.\\
+\tbf{Corolário:} Existe um único $p$-Sylow em $G$ se, e só se, $P \lhd G$.\\
+\tit{Demonstração:} Seja $P$ o único $p$-Sylow em $G$. Temos então que ele é o único subgrupo de $G$ com ordem $p^n$, logo, como $gPg^{-1} \leqslant G$ e $|gPg^{-1}| = |P|$ para todo $g \in G$, então pela unicidade da ordem temos que $gPg^{-1} = P$ para todo $g \in G$, ie, $P$ é normal. Agora mostremos a volta: Seja $P$ um $p$-Sylow de $G$ tal que $P \lhd G$. Suponha que existe outro $p$-Sylow e chame-o de $Q$. Note que pelo teoremarema anterior temos que $gPg^{-1} = Q$ para algum $g \in G$, mas como $P$ é normal, então $gPg^{-1} = P$ para todo $g \in G$, e com isso temos que $P = gPg^{-1} = Q$, ie, $P = Q$, como queríamos.\\
+\tbf{lema:} Se $a \in G$, $o(a) = p^k$ e $aPa^{-1} = P$, então $a \in P$ $(P \in$ Syl$_P(G))$\\
+\tit{Demonstração do lema:} Note que $a \in N(P)$. Considere $\pi : N(P) \to \frac{N(P)}{P}$ dada por $\pi(g) = gP$. Sabemos que se $o(a) = p^k$, então $o(\pi(a)) = p^{k'}$, onde $p^{k'}$ divide $p^k$, mas como $p$ não divide $|\frac{N(P)}{P}|$, então $o(\pi(a)) = 1$, ie, $a \in P$.\\
+\tbf{3:} Seja $n_p$ o número de $p$-Sylows de $G$, então $n_p \equiv 1$ mod $p$ e $n_p$ divide $m$.\\
+\tit{Demonstração:} Seja $X = \{p$-Sylows de $G\} = \{P_1, \ldots, P_{n_p}\}$. Para $P \in X$, considere a ação $\phi : P \x X \to X$ dada por $\phi(g,P_i) = gP_ig^{-1}$. Como $P$ é $p$-subgrupo, então temos: $|X| \equiv |X^P|$ mod $p$, ie, $n_p \equiv |X^P|$ mod $p$, mas $P_i \in X^P$ se, e só se, $gP_ig^{-1} = P_i$ para todo $g \in P$, logo, pelo lema anterior temos que $P \subset P_i$, e portanto $P = P_i$. Mostramos então que $X^P = \{P\}$ e com isso temos que $n_p \equiv 1$ mod $p$. Agora considere a ação $\psi : G \x X \to X$ dada por $\psi(g,P_i) = gP_ig^{-1}$. Note que como $p$-Sylows são conjugados, então a ação é transitiva, e com isso temos que $n_p$ divide $|G| = p^nm$ ($|X| = [G:\stab(x)]$). Mas como $n_p \equiv 1$ mod $p$, então mdc($n_p,p) = 1$, logo, $n_p$ divide $m$.\\
+\tbf{4:} Todo $p$-subgrupo de $G$ está contido em algum $p$-Sylow de $G$.\\
+\tit{Demonstração:} Seja $K$ um $p$-subgrupo de $G$ e considere a ação $\phi : K \x X \to X$, onde $X = \{p$-Sylows de $G\}$, dada por $\phi(g,P_i) = gP_ig^{-1}$. Note que tal ação tem ponto fixo e portanto existe $P \in X$ tal que $gPg^{-1} = P$ para todo $g \in K$. Mas então usando o lema anterior temos que $K \subset P \Rightarrow K = P$, como queríamos.\\
+
+\begin{definicao}\index{grupo!solúvel}
+  Um grupo $G$ é chamado de \tbf{solúvel} se existir uma cadeia de subgrupos $\{G_i\}_{i=0}^n$ tal que $\{e\} = G_0 \lhd G_1 \lhd \ldots \lhd G_n = G$ e tal que $\frac{G_{i+1}}{G_i}$ é abeliano para $i=0,\ldots,n-1$.
+\end{definicao}
+
+\tbf{exemplos:}\\
+\tbf{1:} $S_3$ é solúvel, pois existe a seguinte cadeia: $\{e\} \lhd A_3 \lhd S_3$;\\
+\tbf{2:} $S_4$ é solúvel, pois existe a seguinte cadeia: $\{e\} \lhd \{e,(1 \; 2)\} \lhd \{e,(1 \; 2)(3 \; 4),(1 \; 3)(2 \; 4),(1 \; 4)(2 \; 3)\} \lhd A_4 \lhd S_4$;\\
+\tbf{3:} Todo grupo abeliano é solúvel.\\
+\tit{Demonstração:} Seja $G$ um grupo abeliano. Note que a seguinte cadeia existe  e satisfaz o critério de solubilidade: $\{e\} \lhd G$. Prova: Mostremos que $\frac{G}{\{e\}}$ é abeliano. De fato, tomando $x\{e\},y\{e\} \in \frac{G}{\{e\}}$, temos que $x\{e\}y\{e\} = xy\{e\} = yx\{e\} = y\{e\}x\{e\}$, logo, temos o resultado.
+
+\tbf{Proposição:} Se $|G| = p^n$, $n \geq 1$, então existem $G_i$, $i = 0, \ldots, n$, tais que:\\
+\tbf{1:} $\{e\} = G_0 \lhd G_2 \lhd \ldots \lhd G_n = G$;\\
+\tbf{2:} $|\frac{G_{i+1}}{G_i}| = p$;\\
+\tbf{3:} $G_i \lhd G$.\\
+\tit{Demonstração:} Vamos demonstrar por indução. Se $n = 1$, então $|G| = p$ e com isso temos que o grupo é abeliano, logo, vale o resultado, pois existe a cadeia $\{e\} \lhd G$ e temos que $|\frac{G}{\{e\}}| = p$. Assuma agora que para $k = n-1$ vale e mostremos que para $k = n$ vale. Seja $G$ tal que $|G| = p^n$. Sabemos que $Z(G) \lhd G$ e que $Z(G)$ é divisível por $p$, logo, por Cauchy temos que existe $a \in Z(G)$ tal que $o(a) = p$. Seja $H = \langle a \rangle$. Note que $H \lhd G$, pois $H \subset Z(G)$. Note também que $|H| = p$, logo, $\frac{G}{H}$ é um grupo e $|\frac{G}{H}| = p^{n-1}$. Usando a hipótese de indução temos que existe a seguinte cadeia:\\
+$$\{\overset{-}{e}\} = \frac{G_1}{H} \lhd \frac{G_2}{H} \lhd \ldots \lhd \frac{G_n}{H} = \frac{G}{H}$$\\
+E vale: $\frac{G_{i+1}/H}{G_i/H}$ é abeliano, $\frac{G_i}{H} \lhd \frac{G}{H}$ e $|\frac{G_{i+1}/H}{G_i/H}| = p$. Usando agora o teoremarema da correspondência temos a seguinte cadeia: $\{e\} \lhd H = G_1 \lhd G_2 \lhd \ldots \lhd G_n = G$, $G_i \lhd G$ e pelo terceiro teoremarema do isomorfismo vale que $|\frac{G_{i+1}/H}{G_i/H}| = |\frac{G_{i+1}}{G_i}|$, logo, temos o resultado.
+
+\tbf{Proposição:} Se $H \leqslant G$ e $G$ é solúvel, então $H$ é solúvel.\\
+\tit{Demonstração:} Como $G$ é solúvel, então temos que existe uma cadeia $\{e\} = G_0 \lhd G_2 \lhd \ldots \lhd G_n = G$, onde $\frac{G_{i+1}}{G_i}$ é abeliano. Considere então $H \leqslant G$ e a seguinte cadeia: $\{e\} \cap H = G_0 \cap H \lhd G_1 \cap H \lhd \ldots \lhd G_n \cap H = G \cap H = H$. Note que esta cadeia é válida, ou seja, $G_i \cap H \lhd G_{i+1} \cap H$. Prova: Tome $x \in G_{i+1} \cap H$. Vamos mostrar que $x(G_i \cap H)x^{-1} \subset G_i \cap H$. Para isso tome $xax^{-1} \in x(G_i \cap H)x^{-1}$. Note que $a \in G_i$ e $a \in H$, logo, como $x,a,x^{-1} \in H$, então $xax^{-1} \in H$. Usando agora o fato de que $a \in G_i$, $x \in G_{i+1}$ e $G_i \lhd G_{i+1}$, temos que $xax^{-1} \in G_i$, pois $xG_ix^{-1} = G_i$, logo, $xax^{-1} \in H \cap G_i$, como queríamos. Falta apenas mostrar que $\frac{G_{i+1} \cap H}{G_i \cap H}$ é abeliano. Mas note que $\frac{G_{i+1} \cap H}{G_i \cap H} = \frac{G_{i+1} \cap H}{H \cap G_i} = \frac{G_{i+1} \cap H}{G_{i+1} \cap H \cap G_i} \cong \frac{(G_{i+1} \cap H)G_i}{G_i} \leqslant \frac{G_{i=1}}{G_i}$. Mas como $\frac{G_{i+1}}{G_i}$ é abeliano e todo subgrupo de grupo abeliano é abeliano, então temos que $\frac{G_{i+1} \cap H}{G_i \cap H}$ é abeliano, como queríamos.
+
+\begin{teorema}
+  Dado $G$ grupo e $H \lhd G$, temos que $G$ é solúvel se, e só se, $H$ e $\frac{G}{H}$ forem solúveis.  
+\end{teorema}
+
+\begin{proof}
+  Vamos primeiro mostrar a ida, ou seja, $G$ solúvel implica $H$ e $\frac{G}{H}$ solúveis.
+  Note que pela proposição anterior temos que $H$ é solúvel, então falta apenas mostrar que $\frac{G}{H}$ é solúvel.
+  Considere a cadeia $G_0 \lhd G_1 \lhd \ldots \lhd G$, com $\frac{G_{i+1}}{G_i}$ abeliano, e a cadeia $HG_0 \lhd HG_1 \lhd \ldots \lhd HG = G$.
+  Mostremos que $HG_i \lhd HG_{i+1}$.
+  Tome $hg \in HG_{i+1}$ e considere $hg(HG_i)g^{-1}h^{-1}$.
+  Queremos que $hg(HG_i)g^{-1}h^{-1} \subset HG_i$, então tome $hgh'xg^{-1}h^{-1} \in hg(HG_i)g^{-1}h^{-1}$.
+  Note que como $H \lhd G$, então $h(gh')xg^{-1}h^{-1} = h(h''g)x(g^{-1}h^{-1}) = hh''g(xh''')g^{-1} = hh''(gh'''')xg^{-1} = hh''h'''''gxg^{-1} \overset{*}{=} hh''h'''''y \in HG_i$. Em $*$ usamos o fato de que $g \in G_{i+1}$, $x \in G_i$ e $G_i \lhd G_{i+1}$, e nas outras passagens usamos que $H \lhd G$ e portanto para todo $g \in G$ temos que $gH = Hg$. Com isso temos que a cadeia considerada é válida e falta apenas mostrar que $\frac{HG_{i+1}}{HG_i}$ é abeliano. Para mostrar este fato considere o morfismo $\phi : \frac{G_{i+1}}{G_i} \to \frac{HG_{i+1}}{HG_i}$ dado por $\phi(gG_i) = g(HG_i)$. Tal morfismo está bem definido, pois dados $xG_i = yG_i$, então $x = yg$ para algum $g \in G_i$ e portanto $x(HG_i) = \phi(xG_i) = \phi(ygG_i) = yg(HG_i) = yHgG_i = y(HG_i) = \phi(yG_i)$, como queríamos. Vamos agora mostrar que $\phi$ é de fato morfismo. Dados $xG_i,yG_i \in \frac{G_{i+1}}{G_i}$, temos que $\phi(xG_iyG_i) = \phi(xyG_i) = xy(HG_i) \overset{*}{=} x(HG_i)y = x(HG_i)y(HG_i) = \phi(xG_i)\phi(yG_i)$, como queríamos. Note que em $*$ usamos que $HG_i \lhd HG_{i+1}$ e que $y \in HG_{i+1}$. Falta apenas mostrar que tal morfismo é sobrejetor. Para isso tome $hg \in HG_{i+1}$ e note que $hgHG_i = hHgG_i = HgG_i = gHG_i = \phi(gG_i)$, logo, temos a sobrejeção. Usando agora o fato de que se $\phi$ é um morfismo sobrejetor e o domínio é abeliano, então a imagem é abeliana, temos que $\frac{HG_{i+1}}{HG_i}$ é abeliano, como queríamos, e completamos assim a ida.
+  
+  Volta: Como $H$ e $\frac{G}{H}$ são solúveis, então existem as seguintes cadeias:
+  $$\{\overset{-}{e}\} = \frac{G_0}{H} \lhd \frac{G_1}{H} \lhd \ldots \lhd \frac{G}{H}$$
+  $$\{e\} = H_0 \lhd H_1 \lhd \ldots \lhd H$$
+  Onde $\frac{G_{i+1}/H}{G_i/H} \cong \frac{G_{i+1}}{G_i}$ é abeliano e $\frac{H_{i+1}}{H_i}$ é abeliano. Considere agora a seguinte cadeia:
+  $$\{e\} = H_0 \lhd H_1 \lhd \ldots \lhd \underbrace{H = G_0 \lhd G_1 \lhd \ldots \lhd G}_ \text{*}$$
+  Conseguimos $*$ pelo teoremarema da correspondência, logo, temos que $G$ é solúvel.
+\end{proof}
+
+\printindex
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
